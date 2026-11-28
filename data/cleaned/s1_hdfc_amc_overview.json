@@ -1,0 +1,545 @@
+{
+  "document_version": "phase3-document-v1",
+  "loader_version": "phase3-loader-v1",
+  "loaded_at_utc": "2026-11-28T08:02:58Z",
+  "source_id": "S1",
+  "scheme_name": "HDFC Mutual Fund AMC Overview",
+  "file_id": "s1_hdfc_amc_overview",
+  "source_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+  "page_type": "amc_overview",
+  "document_title": "HDFC Mutual Fund",
+  "scraped_at_utc": "2026-11-13T11:51:08Z",
+  "scrape_manifest_generated_at_utc": "2026-11-13T11:51:21Z",
+  "config_file": "config.yaml",
+  "scrape_manifest_file": "data/scrape_manifest.json",
+  "raw_file": "data/raw/s1_hdfc_amc_overview.html",
+  "raw_bytes": 249745,
+  "raw_sha256": "7f75eb2184eeba0c8edff7de687fec8aea32855f548fa89dd5d2af620ad2bac4",
+  "manifest_sha256": "7f75eb2184eeba0c8edff7de687fec8aea32855f548fa89dd5d2af620ad2bac4",
+  "manifest_file_size_bytes": 249745,
+  "sha256_matches_manifest": true,
+  "visible_text_chars": 11927,
+  "page_header_pills": [],
+  "facts": {
+    "amc_name": {
+      "value": "HDFC Mutual Fund",
+      "status": "present",
+      "extraction_method": "Visible AMC page <h1>",
+      "section": "HDFC Mutual Fund - AMC overview",
+      "embedded_json_value": "HDFC Mutual Fund",
+      "json_agreement": "match"
+    },
+    "aum": {
+      "value": "₹9,33,671.14Cr",
+      "status": "present",
+      "extraction_method": "Visible AMC info strip, 'AUM' item",
+      "section": "HDFC Mutual Fund - AMC overview"
+    },
+    "number_of_schemes": {
+      "value": "84",
+      "status": "present",
+      "extraction_method": "Visible AMC info strip, 'No of Schemes' item",
+      "section": "HDFC Mutual Fund - AMC overview",
+      "embedded_json_value": 84,
+      "json_agreement": "match"
+    },
+    "amc_age": {
+      "value": "26 years",
+      "status": "present",
+      "extraction_method": "Visible AMC info strip, 'AMC Age' item",
+      "section": "HDFC Mutual Fund - AMC overview"
+    },
+    "asset_management_company": {
+      "value": "HDFC Mutual Fund",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Asset management company name'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "HDFC Mutual Fund",
+      "json_agreement": "match"
+    },
+    "amc_incorporation_date": {
+      "value": "10 Dec 1999",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'AMC Incorporation Date'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "1999-12-10T00:00",
+      "json_agreement": "match"
+    },
+    "sponsor_name": {
+      "value": "HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Sponsor name'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)",
+      "json_agreement": "match"
+    },
+    "trustee_organisation": {
+      "value": "HDFC Trustee Company Ltd",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Trustee organisation'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "HDFC Trustee Company Ltd",
+      "json_agreement": "match"
+    },
+    "trustees": {
+      "value": "Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director)",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Name of trustees'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director)",
+      "json_agreement": "match"
+    },
+    "cio": {
+      "value": "Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'CIO'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra",
+      "json_agreement": "match"
+    },
+    "md": {
+      "value": "Mr. Navneet Munot",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'MD'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "Mr. Navneet Munot",
+      "json_agreement": "match"
+    },
+    "ceo": {
+      "value": "Navneet Munot(Chief Executive Officer)",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'CEO'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "Navneet Munot(Chief Executive Officer)",
+      "json_agreement": "match"
+    },
+    "compliance_officer": {
+      "value": "Ms. Supriya Sapre",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Compliance Officer'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "Ms. Supriya Sapre",
+      "json_agreement": "match"
+    },
+    "investor_service_officer": {
+      "value": "Mr. Sameer Sakseria",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Investor Service Officer'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "Mr. Sameer Sakseria",
+      "json_agreement": "match"
+    },
+    "total_aum": {
+      "value": "₹9,33,671.14Cr",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Total AUM (as of end of last quarter)'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "933671.13933074",
+      "json_agreement": "match"
+    },
+    "address": {
+      "value": "\"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "status": "present",
+      "extraction_method": "Visible key-information row 'Address'",
+      "section": "Key information about HDFC Mutual Fund",
+      "embedded_json_value": "\"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "json_agreement": "match"
+    }
+  },
+  "missing_fields": [],
+  "sections": [
+    {
+      "section_number": 1,
+      "heading": "HDFC Mutual Fund - AMC overview",
+      "text": "AMC name: HDFC Mutual Fund AUM: ₹9,33,671.14Cr No of Schemes: 84 AMC Age: 26 years HDFC Asset Management Company Ltd., or HDFC Mutual Fund, is currently the largest mutual fund and actively managed equity mutual fund in India. It is one of the most profitable asset management companies (AMC) in the country. The company serviced more than 75000 empanelled distribution partners through 210 branches spread across more than 200 cities in India. HDFC Asset Management Company Ltd. received approval to act as an AMC from SEBI back on 30 June 2000 under the registration number MF/044/00/6. It also offers portfolio management/non-binding investment advisory services since 18 September 2016 under the registration code PM /INP000000506 from SEBI.",
+      "extraction_method": "Visible AMC header, AUM/scheme-count strip and overview paragraphs",
+      "source_id": "S1",
+      "source_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+      "document_title": "HDFC Mutual Fund",
+      "scraped_at_utc": "2026-11-13T11:51:08Z"
+    },
+    {
+      "section_number": 2,
+      "heading": "List of HDFC Mutual Fund in India",
+      "text": "- Fund Name: HDFC Flexi Cap Direct Plan-Growth; Category: Equity; Risk: Very High; NAV: 2,374.13; Expense Ratio: 0.74; Rating: 5; Fund Size (in Cr): ₹1,10,441; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Defence Fund; Category: Equity; Risk: Very High; NAV: 30.58; Expense Ratio: 0.89; Rating: --; Fund Size (in Cr): ₹11,130; Exit Load: Exit load of 1%, if redeemed within 1 year. - Fund Name: HDFC Mid Cap Fund; Category: Equity; Risk: Very High; NAV: 230.66; Expense Ratio: 0.74; Rating: 4; Fund Size (in Cr): ₹1,00,687; Exit Load: Exit load of 1% if redeemed within 1 year. - Fund Name: HDFC Silver ETF FoF Direct-Growth; Category: Commodities; Risk: Very High; NAV: 29.59; Expense Ratio: 0.21; Rating: --; Fund Size (in Cr): ₹3,787; Exit Load: Exit load of 1%, if redeemed within 15 days. - Fund Name: HDFC Pharma And Healthcare Fund; Category: Equity; Risk: Very High; NAV: 23.56; Expense Ratio: 1.01; Rating: 5; Fund Size (in Cr): ₹3,665; Exit Load: Exit load of 1%, if redeemed within 30 days. - Fund Name: HDFC NIFTY 50 Index Fund; Category: Equity; Risk: Very High; NAV: 247.71; Expense Ratio: 0.29; Rating: 2; Fund Size (in Cr): ₹22,727; Exit Load: Exit load of 0.25% if redeemed within 3 days - Fund Name: HDFC Small Cap Fund; Category: Equity; Risk: Very High; NAV: 156.99; Expense Ratio: 0.79; Rating: 2; Fund Size (in Cr): ₹38,960; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Balanced Advantage Fund; Category: Hybrid; Risk: Very High; NAV: 584.78; Expense Ratio: 0.76; Rating: 5; Fund Size (in Cr): ₹1,01,431; Exit Load: Exit Load for units in excess of 15% of the investment,1% will be charged for redemption within 1 year. See more - Fund Name: HDFC Multi Cap Fund; Category: Equity; Risk: Very High; NAV: 20.10; Expense Ratio: 0.95; Rating: 2; Fund Size (in Cr): ₹19,080; Exit Load: Exit load of 1% if redeemed within 1 year. - Fund Name: HDFC BSE Sensex Index Fund; Category: Equity; Risk: Very High; NAV: 784.59; Expense Ratio: 0.22; Rating: 1; Fund Size (in Cr): ₹8,216; Exit Load: Exit load of 0.25% if redeemed within 3 days - Fund Name: HDFC Focused Fund; Category: Equity; Risk: Very High; NAV: 282.23; Expense Ratio: 0.83; Rating: 5; Fund Size (in Cr): ₹26,955; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Large Cap Fund; Category: Equity; Risk: Very High; NAV: 1,274.09; Expense Ratio: 1.0; Rating: 4; Fund Size (in Cr): ₹37,466; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Manufacturing Fund; Category: Equity; Risk: Very High; NAV: 12.39; Expense Ratio: 0.93; Rating: --; Fund Size (in Cr): ₹9,726; Exit Load: Exit load of 1%, if redeemed within 1 month. - Fund Name: HDFC Large & Mid Cap Fund; Category: Equity; Risk: Very High; NAV: 373.68; Expense Ratio: 0.91; Rating: 3; Fund Size (in Cr): ₹28,087; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Transportation and Logistics Fund; Category: Equity; Risk: Very High; NAV: 20.82; Expense Ratio: 1.14; Rating: --; Fund Size (in Cr): ₹2,004; Exit Load: Exit load of 1%, if redeemed within 30 days.",
+      "extraction_method": "Visible scheme directory <table>; return columns deliberately omitted",
+      "source_id": "S1",
+      "source_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+      "document_title": "HDFC Mutual Fund",
+      "scraped_at_utc": "2026-11-13T11:51:08Z",
+      "table": {
+        "columns": [
+          "Fund Name",
+          "Category",
+          "Risk",
+          "NAV",
+          "Expense Ratio",
+          "Rating",
+          "Fund Size (in Cr)",
+          "Exit Load"
+        ],
+        "excluded_columns": [
+          "1Y Returns",
+          "3Y Returns",
+          "5Y Returns",
+          "7Y Returns",
+          "10Y Returns"
+        ],
+        "rows": [
+          {
+            "Fund Name": "HDFC Flexi Cap Direct Plan-Growth",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "2,374.13",
+            "Expense Ratio": "0.74",
+            "Rating": "5",
+            "Fund Size (in Cr)": "₹1,10,441",
+            "Exit Load": "Exit load of 1% if redeemed within 1 year"
+          },
+          {
+            "Fund Name": "HDFC Defence Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "30.58",
+            "Expense Ratio": "0.89",
+            "Rating": "--",
+            "Fund Size (in Cr)": "₹11,130",
+            "Exit Load": "Exit load of 1%, if redeemed within 1 year."
+          },
+          {
+            "Fund Name": "HDFC Mid Cap Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "230.66",
+            "Expense Ratio": "0.74",
+            "Rating": "4",
+            "Fund Size (in Cr)": "₹1,00,687",
+            "Exit Load": "Exit load of 1% if redeemed within 1 year."
+          },
+          {
+            "Fund Name": "HDFC Silver ETF FoF Direct-Growth",
+            "Category": "Commodities",
+            "Risk": "Very High",
+            "NAV": "29.59",
+            "Expense Ratio": "0.21",
+            "Rating": "--",
+            "Fund Size (in Cr)": "₹3,787",
+            "Exit Load": "Exit load of 1%, if redeemed within 15 days."
+          },
+          {
+            "Fund Name": "HDFC Pharma And Healthcare Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "23.56",
+            "Expense Ratio": "1.01",
+            "Rating": "5",
+            "Fund Size (in Cr)": "₹3,665",
+            "Exit Load": "Exit load of 1%, if redeemed within 30 days."
+          },
+          {
+            "Fund Name": "HDFC NIFTY 50 Index Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "247.71",
+            "Expense Ratio": "0.29",
+            "Rating": "2",
+            "Fund Size (in Cr)": "₹22,727",
+            "Exit Load": "Exit load of 0.25% if redeemed within 3 days"
+          },
+          {
+            "Fund Name": "HDFC Small Cap Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "156.99",
+            "Expense Ratio": "0.79",
+            "Rating": "2",
+            "Fund Size (in Cr)": "₹38,960",
+            "Exit Load": "Exit load of 1% if redeemed within 1 year"
+          },
+          {
+            "Fund Name": "HDFC Balanced Advantage Fund",
+            "Category": "Hybrid",
+            "Risk": "Very High",
+            "NAV": "584.78",
+            "Expense Ratio": "0.76",
+            "Rating": "5",
+            "Fund Size (in Cr)": "₹1,01,431",
+            "Exit Load": "Exit Load for units in excess of 15% of the investment,1% will be charged for redemption within 1 year. See more"
+          },
+          {
+            "Fund Name": "HDFC Multi Cap Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "20.10",
+            "Expense Ratio": "0.95",
+            "Rating": "2",
+            "Fund Size (in Cr)": "₹19,080",
+            "Exit Load": "Exit load of 1% if redeemed within 1 year."
+          },
+          {
+            "Fund Name": "HDFC BSE Sensex Index Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "784.59",
+            "Expense Ratio": "0.22",
+            "Rating": "1",
+            "Fund Size (in Cr)": "₹8,216",
+            "Exit Load": "Exit load of 0.25% if redeemed within 3 days"
+          },
+          {
+            "Fund Name": "HDFC Focused Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "282.23",
+            "Expense Ratio": "0.83",
+            "Rating": "5",
+            "Fund Size (in Cr)": "₹26,955",
+            "Exit Load": "Exit load of 1% if redeemed within 1 year"
+          },
+          {
+            "Fund Name": "HDFC Large Cap Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "1,274.09",
+            "Expense Ratio": "1.0",
+            "Rating": "4",
+            "Fund Size (in Cr)": "₹37,466",
+            "Exit Load": "Exit load of 1% if redeemed within 1 year"
+          },
+          {
+            "Fund Name": "HDFC Manufacturing Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "12.39",
+            "Expense Ratio": "0.93",
+            "Rating": "--",
+            "Fund Size (in Cr)": "₹9,726",
+            "Exit Load": "Exit load of 1%, if redeemed within 1 month."
+          },
+          {
+            "Fund Name": "HDFC Large & Mid Cap Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "373.68",
+            "Expense Ratio": "0.91",
+            "Rating": "3",
+            "Fund Size (in Cr)": "₹28,087",
+            "Exit Load": "Exit load of 1% if redeemed within 1 year"
+          },
+          {
+            "Fund Name": "HDFC Transportation and Logistics Fund",
+            "Category": "Equity",
+            "Risk": "Very High",
+            "NAV": "20.82",
+            "Expense Ratio": "1.14",
+            "Rating": "--",
+            "Fund Size (in Cr)": "₹2,004",
+            "Exit Load": "Exit load of 1%, if redeemed within 30 days."
+          }
+        ],
+        "row_count": 15
+      }
+    },
+    {
+      "section_number": 3,
+      "heading": "Key information about HDFC Mutual Fund",
+      "text": "- Mutual fund name: HDFC Mutual Fund - Asset management company name: HDFC Mutual Fund - AMC Incorporation Date: 10 Dec 1999 - Sponsor name: HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments) - Trustee organisation: HDFC Trustee Company Ltd - Name of trustees: Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director) - CIO: Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra - MD: Mr. Navneet Munot - CEO: Navneet Munot(Chief Executive Officer) - Compliance Officer: Ms. Supriya Sapre - Investor Service Officer: Mr. Sameer Sakseria - Total AUM (as of end of last quarter): ₹9,33,671.14Cr - Address: \"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+      "extraction_method": "Visible key-information <table> label/value rows",
+      "source_id": "S1",
+      "source_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+      "document_title": "HDFC Mutual Fund",
+      "scraped_at_utc": "2026-11-13T11:51:08Z",
+      "rows": [
+        {
+          "label": "Mutual fund name",
+          "values": [
+            "HDFC Mutual Fund"
+          ]
+        },
+        {
+          "label": "Asset management company name",
+          "values": [
+            "HDFC Mutual Fund"
+          ]
+        },
+        {
+          "label": "AMC Incorporation Date",
+          "values": [
+            "10 Dec 1999"
+          ]
+        },
+        {
+          "label": "Sponsor name",
+          "values": [
+            "HDFC Ltd.",
+            "Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)"
+          ]
+        },
+        {
+          "label": "Trustee organisation",
+          "values": [
+            "HDFC Trustee Company Ltd"
+          ]
+        },
+        {
+          "label": "Name of trustees",
+          "values": [
+            "Mr. Vimal Bhandari (Chairman)",
+            "Mr. V.Srinivasa Rangan (Director)",
+            "Mr. Mehernosh Kapadia (Independent Director)",
+            "Mr. Dindayal Jalan (Independent Director)"
+          ]
+        },
+        {
+          "label": "CIO",
+          "values": [
+            "Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra"
+          ]
+        },
+        {
+          "label": "MD",
+          "values": [
+            "Mr. Navneet Munot"
+          ]
+        },
+        {
+          "label": "CEO",
+          "values": [
+            "Navneet Munot(Chief Executive Officer)"
+          ]
+        },
+        {
+          "label": "Compliance Officer",
+          "values": [
+            "Ms. Supriya Sapre"
+          ]
+        },
+        {
+          "label": "Investor Service Officer",
+          "values": [
+            "Mr. Sameer Sakseria"
+          ]
+        },
+        {
+          "label": "Total AUM (as of end of last quarter)",
+          "values": [
+            "₹9,33,671.14Cr"
+          ]
+        },
+        {
+          "label": "Address",
+          "values": [
+            "\"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020"
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded_sections": [
+    {
+      "heading": "Navigation and footer links",
+      "reason": "Site chrome; not page content."
+    },
+    {
+      "heading": "Returns calculator",
+      "reason": "Hypothetical performance tool; excluded by requirement 11."
+    },
+    {
+      "heading": "Why invest with Groww ?",
+      "reason": "Promotional call-to-action; not a fund fact."
+    },
+    {
+      "heading": "How to invest in HDFC Mutual Funds?",
+      "reason": "Generic how-to marketing content; not a fund fact."
+    },
+    {
+      "heading": "Let's have a closer look",
+      "reason": "Promotional scheme blurbs built around returns; excluded by requirement 11."
+    }
+  ],
+  "json_cross_check": {
+    "available": true,
+    "script_id": "__NEXT_DATA__",
+    "data_path": "props.pageProps.amcMainPageData",
+    "used_for": "verification only; visible page text is authoritative",
+    "comparisons": {
+      "amc_name": {
+        "visible": "HDFC Mutual Fund",
+        "embedded": "HDFC Mutual Fund",
+        "agreement": "match"
+      },
+      "asset_management_company": {
+        "visible": "HDFC Mutual Fund",
+        "embedded": "HDFC Mutual Fund",
+        "agreement": "match"
+      },
+      "amc_incorporation_date": {
+        "visible": "10 Dec 1999",
+        "embedded": "1999-12-10T00:00",
+        "agreement": "match"
+      },
+      "sponsor_name": {
+        "visible": "HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)",
+        "embedded": "HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)",
+        "agreement": "match"
+      },
+      "trustee_organisation": {
+        "visible": "HDFC Trustee Company Ltd",
+        "embedded": "HDFC Trustee Company Ltd",
+        "agreement": "match"
+      },
+      "trustees": {
+        "visible": "Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director)",
+        "embedded": "Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director)",
+        "agreement": "match"
+      },
+      "cio": {
+        "visible": "Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra",
+        "embedded": "Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra",
+        "agreement": "match"
+      },
+      "md": {
+        "visible": "Mr. Navneet Munot",
+        "embedded": "Mr. Navneet Munot",
+        "agreement": "match"
+      },
+      "ceo": {
+        "visible": "Navneet Munot(Chief Executive Officer)",
+        "embedded": "Navneet Munot(Chief Executive Officer)",
+        "agreement": "match"
+      },
+      "compliance_officer": {
+        "visible": "Ms. Supriya Sapre",
+        "embedded": "Ms. Supriya Sapre",
+        "agreement": "match"
+      },
+      "investor_service_officer": {
+        "visible": "Mr. Sameer Sakseria",
+        "embedded": "Mr. Sameer Sakseria",
+        "agreement": "match"
+      },
+      "total_aum": {
+        "visible": "₹9,33,671.14Cr",
+        "embedded": "933671.13933074",
+        "agreement": "match"
+      },
+      "address": {
+        "visible": "\"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+        "embedded": "\"HDFC House\", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020",
+        "agreement": "match"
+      },
+      "number_of_schemes": {
+        "visible": "84",
+        "embedded": 84,
+        "agreement": "match"
+      }
+    },
+    "mismatches": [],
+    "notes": []
+  },
+  "notes": [
+    "The scheme directory table keeps 15 visible rows and omits these return columns: 1Y Returns, 3Y Returns, 5Y Returns, 7Y Returns, 10Y Returns.",
+    "The page states 'No of Schemes: 84' but its visible directory table lists 15 rows. Both values are recorded exactly as published; the loader does not reconcile or expand them."
+  ],
+  "warnings": []
+}

@@ -1,0 +1,37 @@
+# Phase 2-3 dependencies.
+# Install with: python -m pip install -r requirements.txt
+#
+# requests + urllib3: used by the Phase 2 scraper (preserved working code).
+# PyYAML: reads config.yaml in the scraper, loader and verifier.
+# beautifulsoup4: parses the five saved HTML files in Phase 3.
+#
+# urllib3 is pinned below 2.x because the existing macOS Python 3.9 virtual
+# environment uses LibreSSL, which urllib3 2.x warns about.
+
+requests>=2.31,<3.0
+PyYAML>=6.0,<7.0
+beautifulsoup4>=4.12,<5.0
+urllib3>=1.26.18,<2.0
+
+# Phase 5 dependencies.
+# sentence-transformers installs PyTorch and the Hugging Face helpers it needs.
+# The first run of src/embed.py downloads all-MiniLM-L6-v2 from Hugging Face.
+numpy>=1.24,<2.0
+sentence-transformers>=3.0,<4.0
+
+# Phase 6 dependency. ChromaDB stores the already-generated vectors locally.
+# It is only used by src/index.py and src/verify_chroma.py; no Groq/LLM call
+# is made in Phase 6.
+chromadb>=0.5,<2.0
+
+# Phase 7B dependencies. groq is the official SDK; python-dotenv reads .env.
+# Neither is used by the earlier scraping/chunking/embedding/indexing stages.
+groq>=0.9,<1.0
+python-dotenv>=1.0,<2.0
+
+# Phase 8 dependencies. FastAPI is the local JSON layer; uvicorn serves it.
+# httpx is only needed by api/test_api.py (FastAPI's TestClient).
+# No frontend dependency is installed here; see frontend/package.json.
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+httpx>=0.26,<1.0

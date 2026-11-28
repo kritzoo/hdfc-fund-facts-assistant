@@ -1,0 +1,486 @@
+{
+  "chunk_manifest_version": 1,
+  "chunker_version": "phase4-chunker-v2",
+  "chunking_settings": {
+    "allow_long_atomic_facts": true,
+    "allow_short_atomic_sections": true,
+    "chunk_manifest_path": "data/chunks/chunk_manifest.json",
+    "chunker_version": "phase4-chunker-v2",
+    "chunks_path": "data/chunks/chunks.jsonl",
+    "embedding_tokenizer_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "excluded_sections": [
+      {
+        "heading": "List of HDFC Mutual Fund in India",
+        "reason": "Unrelated multi-fund directory outside the five-page FAQ scope; per-fund facts come from S2-S5, and NAV/rating/exit-load columns are comparison data. Documented intentional exclusion.",
+        "source_id": "S1"
+      }
+    ],
+    "id_length": 16,
+    "input_dir": "data/cleaned",
+    "load_manifest_path": "data/cleaned/load_manifest.json",
+    "max_embedding_tokens": 240,
+    "output_dir": "data/chunks",
+    "overlap_tokens": 40,
+    "soft_max_tokens": 350,
+    "split_structured_tables_by_row": true,
+    "structured_table_sections": [
+      "List of HDFC Mutual Fund in India"
+    ],
+    "target_max_tokens": 300,
+    "target_min_tokens": 120,
+    "token_counter": "regex_words_and_punctuation_v1"
+  },
+  "chunks_by_source": {
+    "S1": 3,
+    "S2": 6,
+    "S3": 6,
+    "S4": 6,
+    "S5": 6
+  },
+  "chunks_by_split_reason": {
+    "label_boundary": 25,
+    "packed_units": 1,
+    "structured_label_row": 1
+  },
+  "chunks_created": 27,
+  "config_file": "config.yaml",
+  "config_sha256": "sha256:94f8697426d8f188877701a92f45b9748b6f5a62eb14b2b960715bf342e1aa9d",
+  "documents_expected": 5,
+  "documents_failed": 0,
+  "documents_processed": 5,
+  "embedding_token_summary": {
+    "counts_special_tokens": true,
+    "includes_scheme_and_section_context": true,
+    "max": 220,
+    "min": 24,
+    "model_max_sequence_length": 256,
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "over_budget": 0,
+    "safe_budget_tokens": 240
+  },
+  "generated_at_utc": "2026-11-28T09:52:49Z",
+  "id_function": "sha256(source_id | file_id | section_heading | source_chunk_index | normalized_text)[:id_length]",
+  "load_manifest_file": "data/cleaned/load_manifest.json",
+  "load_manifest_generated_at_utc": "2026-11-28T08:02:58Z",
+  "sections_covered": 26,
+  "sections_excluded": [
+    {
+      "heading": "List of HDFC Mutual Fund in India",
+      "reason": "Unrelated multi-fund directory outside the five-page FAQ scope; per-fund facts come from S2-S5, and NAV/rating/exit-load columns are comparison data. Documented intentional exclusion.",
+      "section_number": 2,
+      "source_id": "S1"
+    }
+  ],
+  "sections_total": 27,
+  "skipped_sections": [
+    {
+      "heading": "Navigation and footer links",
+      "origin": "cleaned_document",
+      "reason": "Site chrome; not page content.",
+      "source_id": "S1",
+      "source_section": false
+    },
+    {
+      "heading": "Returns calculator",
+      "origin": "cleaned_document",
+      "reason": "Hypothetical performance tool; excluded by requirement 11.",
+      "source_id": "S1",
+      "source_section": false
+    },
+    {
+      "heading": "Why invest with Groww ?",
+      "origin": "cleaned_document",
+      "reason": "Promotional call-to-action; not a fund fact.",
+      "source_id": "S1",
+      "source_section": false
+    },
+    {
+      "heading": "How to invest in HDFC Mutual Funds?",
+      "origin": "cleaned_document",
+      "reason": "Generic how-to marketing content; not a fund fact.",
+      "source_id": "S1",
+      "source_section": false
+    },
+    {
+      "heading": "Let's have a closer look",
+      "origin": "cleaned_document",
+      "reason": "Promotional scheme blurbs built around returns; excluded by requirement 11.",
+      "source_id": "S1",
+      "source_section": false
+    },
+    {
+      "heading": "List of HDFC Mutual Fund in India",
+      "origin": "chunking_config",
+      "reason": "Unrelated multi-fund directory outside the five-page FAQ scope; per-fund facts come from S2-S5, and NAV/rating/exit-load columns are comparison data. Documented intentional exclusion.",
+      "source_id": "S1",
+      "source_section": true
+    },
+    {
+      "heading": "Return statistics strip",
+      "origin": "cleaned_document",
+      "reason": "Performance/return figure; excluded from facts-only documents.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "NAV return graph",
+      "origin": "cleaned_document",
+      "reason": "Performance chart controls; no factual fund terms.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "Return calculator",
+      "origin": "cleaned_document",
+      "reason": "Hypothetical performance calculator; excluded by requirement 11.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "Holdings",
+      "origin": "cleaned_document",
+      "reason": "Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "Returns and rankings",
+      "origin": "cleaned_document",
+      "reason": "Return comparison and ranking content; excluded by requirement 11.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "Compare similar funds",
+      "origin": "cleaned_document",
+      "reason": "Cross-fund recommendations/comparison; excluded.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "Fund management",
+      "origin": "cleaned_document",
+      "reason": "Manager biographies and 'also manages' scheme lists; not part of the approved fact set.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "Fund house",
+      "origin": "cleaned_document",
+      "reason": "AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication.",
+      "source_id": "S2",
+      "source_section": false
+    },
+    {
+      "heading": "Return statistics strip",
+      "origin": "cleaned_document",
+      "reason": "Performance/return figure; excluded from facts-only documents.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "NAV return graph",
+      "origin": "cleaned_document",
+      "reason": "Performance chart controls; no factual fund terms.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "Return calculator",
+      "origin": "cleaned_document",
+      "reason": "Hypothetical performance calculator; excluded by requirement 11.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "Holdings",
+      "origin": "cleaned_document",
+      "reason": "Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "Returns and rankings",
+      "origin": "cleaned_document",
+      "reason": "Return comparison and ranking content; excluded by requirement 11.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "Compare similar funds",
+      "origin": "cleaned_document",
+      "reason": "Cross-fund recommendations/comparison; excluded.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "Fund management",
+      "origin": "cleaned_document",
+      "reason": "Manager biographies and 'also manages' scheme lists; not part of the approved fact set.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "Fund house",
+      "origin": "cleaned_document",
+      "reason": "AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication.",
+      "source_id": "S3",
+      "source_section": false
+    },
+    {
+      "heading": "Return statistics strip",
+      "origin": "cleaned_document",
+      "reason": "Performance/return figure; excluded from facts-only documents.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "NAV return graph",
+      "origin": "cleaned_document",
+      "reason": "Performance chart controls; no factual fund terms.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "Return calculator",
+      "origin": "cleaned_document",
+      "reason": "Hypothetical performance calculator; excluded by requirement 11.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "Holdings",
+      "origin": "cleaned_document",
+      "reason": "Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "Returns and rankings",
+      "origin": "cleaned_document",
+      "reason": "Return comparison and ranking content; excluded by requirement 11.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "Compare similar funds",
+      "origin": "cleaned_document",
+      "reason": "Cross-fund recommendations/comparison; excluded.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "Fund management",
+      "origin": "cleaned_document",
+      "reason": "Manager biographies and 'also manages' scheme lists; not part of the approved fact set.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "Fund house",
+      "origin": "cleaned_document",
+      "reason": "AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication.",
+      "source_id": "S4",
+      "source_section": false
+    },
+    {
+      "heading": "Return statistics strip",
+      "origin": "cleaned_document",
+      "reason": "Performance/return figure; excluded from facts-only documents.",
+      "source_id": "S5",
+      "source_section": false
+    },
+    {
+      "heading": "NAV return graph",
+      "origin": "cleaned_document",
+      "reason": "Performance chart controls; no factual fund terms.",
+      "source_id": "S5",
+      "source_section": false
+    },
+    {
+      "heading": "Return calculator",
+      "origin": "cleaned_document",
+      "reason": "Hypothetical performance calculator; excluded by requirement 11.",
+      "source_id": "S5",
+      "source_section": false
+    },
+    {
+      "heading": "Holdings",
+      "origin": "cleaned_document",
+      "reason": "Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely.",
+      "source_id": "S5",
+      "source_section": false
+    },
+    {
+      "heading": "Returns and rankings",
+      "origin": "cleaned_document",
+      "reason": "Return comparison and ranking content; excluded by requirement 11.",
+      "source_id": "S5",
+      "source_section": false
+    },
+    {
+      "heading": "Compare similar funds",
+      "origin": "cleaned_document",
+      "reason": "Cross-fund recommendations/comparison; excluded.",
+      "source_id": "S5",
+      "source_section": false
+    },
+    {
+      "heading": "Fund management",
+      "origin": "cleaned_document",
+      "reason": "Manager biographies and 'also manages' scheme lists; not part of the approved fact set.",
+      "source_id": "S5",
+      "source_section": false
+    },
+    {
+      "heading": "Fund house",
+      "origin": "cleaned_document",
+      "reason": "AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication.",
+      "source_id": "S5",
+      "source_section": false
+    }
+  ],
+  "source_ids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+  ],
+  "token_counter": "regex_words_and_punctuation_v1",
+  "token_summary": {
+    "above_soft_max": 0,
+    "above_target": 0,
+    "max": 153,
+    "min": 8,
+    "under_target": 21
+  },
+  "warnings": [
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Key information about HDFC Mutual Fund",
+      "source_id": "S1",
+      "token_count": 24
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Scheme identity and classification",
+      "source_id": "S2",
+      "token_count": 28
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Key fund facts",
+      "source_id": "S2",
+      "token_count": 39
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Minimum investment amounts",
+      "source_id": "S2",
+      "token_count": 20
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Exit load, stamp duty and tax",
+      "source_id": "S2",
+      "token_count": 72
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Benchmark",
+      "source_id": "S2",
+      "token_count": 8
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Scheme identity and classification",
+      "source_id": "S3",
+      "token_count": 28
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Key fund facts",
+      "source_id": "S3",
+      "token_count": 41
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Minimum investment amounts",
+      "source_id": "S3",
+      "token_count": 20
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Exit load, stamp duty and tax",
+      "source_id": "S3",
+      "token_count": 72
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Benchmark",
+      "source_id": "S3",
+      "token_count": 8
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Scheme identity and classification",
+      "source_id": "S4",
+      "token_count": 35
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Key fund facts",
+      "source_id": "S4",
+      "token_count": 39
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Minimum investment amounts",
+      "source_id": "S4",
+      "token_count": 20
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Exit load, stamp duty and tax",
+      "source_id": "S4",
+      "token_count": 63
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Benchmark",
+      "source_id": "S4",
+      "token_count": 8
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Scheme identity and classification",
+      "source_id": "S5",
+      "token_count": 28
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Key fund facts",
+      "source_id": "S5",
+      "token_count": 39
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Minimum investment amounts",
+      "source_id": "S5",
+      "token_count": 20
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Exit load, stamp duty and tax",
+      "source_id": "S5",
+      "token_count": 73
+    },
+    {
+      "reason": "complete source section or atomic row kept intact",
+      "section_heading": "Benchmark",
+      "source_id": "S5",
+      "token_count": 9
+    }
+  ]
+}

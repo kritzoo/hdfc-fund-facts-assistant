@@ -1,0 +1,123 @@
+HDFC Flexi Cap Direct Plan Growth
+==============================================================================
+Source ID: S3
+Source URL: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+Config scheme name: HDFC Flexi Cap Direct Plan Growth
+Page type: scheme
+Document title (visible): HDFC Flexi Cap Direct Plan Growth
+Scraped at (UTC): 2026-11-13T11:51:14Z
+Loaded at (UTC): 2026-11-28T08:02:58Z
+Raw file: data/raw/s3_hdfc_flexi_cap_direct_growth.html
+Raw SHA-256: bde0076358a1554c7e3f15ef648197f368824febb1d05f930ac2dc54dd031e38
+SHA-256 matches scrape manifest: yes
+Visible page text length: 9,910 characters
+
+==============================================================================
+KEY FACTS
+==============================================================================
+- scheme_name: HDFC Flexi Cap Direct Plan Growth (embedded JSON=match)  [method: Visible page <h1>]
+- plan_type: Direct (embedded JSON=match)  [method: Parsed from the visible page <h1> ('Direct')]
+- option_type: Growth (embedded JSON=match)  [method: Parsed from the visible page <h1> ('Growth')]
+- category: Equity (embedded JSON=match)  [method: Visible category pill in the page header]
+- sub_category: Flexi Cap (embedded JSON=match)  [method: Visible sub-category pill in the page header]
+- riskometer_level: Very High Risk  [method: Visible risk pill in the page header (page does not print the word 'Riskometer')]
+- lock_in: MISSING - No lock-in text is displayed on this page; only the ELSS page shows a lock-in pill.
+- nav_as_of: 12 Nov '26  [method: Visible fund-details label 'NAV: <date>']
+- nav_value: ₹2,374.13  [method: Visible fund-details value next to the NAV label]
+- aum: ₹1,10,441.27 Cr (embedded JSON=match)  [method: Visible fund-details label 'Fund size (AUM)']
+- expense_ratio: 0.74% (embedded JSON=match)  [method: Visible fund-details label 'Expense ratio']
+- rating: 5  [method: Visible fund-details label 'Rating']
+- min_sip: ₹100 (embedded JSON=match)  [method: Visible 'Minimum investments' block, 'Min. for SIP' row]
+- min_first_investment: ₹100  [method: Visible 'Minimum investments' block, 'Min. for 1st investment' row]
+- min_second_investment: ₹100  [method: Visible 'Minimum investments' block, 'Min. for 2nd investment' row]
+- exit_load: Exit load of 1% if redeemed within 1 year (embedded JSON=match)  [method: Visible 'Exit load' subsection]
+- stamp_duty: 0.005% (from July 1st, 2020)  [method: Visible 'Stamp duty on investment' subsection]
+- tax_implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.  [method: Visible 'Tax implication' subsection]
+- benchmark: NIFTY 500 Total Return Index (embedded JSON=match)  [method: Visible 'Fund benchmark' row]
+- investment_objective: The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments.  [method: Visible 'Investment Objective' block]
+
+==============================================================================
+SECTION 1: Scheme identity and classification
+==============================================================================
+Extraction method: Visible header <h1> and category/risk/lock-in pills
+Source: S3 | https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth | scraped 2026-11-13T11:51:14Z
+
+Scheme name: HDFC Flexi Cap Direct Plan Growth Plan: Direct Option: Growth Category: Equity Sub-category: Flexi Cap Riskometer level: Very High Risk
+
+==============================================================================
+SECTION 2: Key fund facts
+==============================================================================
+Extraction method: Visible fund-details strip (labels and adjacent values)
+Source: S3 | https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth | scraped 2026-11-13T11:51:14Z
+
+NAV as of: 12 Nov '26 NAV: ₹2,374.13 Fund size (AUM): ₹1,10,441.27 Cr Expense ratio: 0.74% Rating: 5
+
+==============================================================================
+SECTION 3: Minimum investment amounts
+==============================================================================
+Extraction method: Visible 'Minimum investments' block
+Source: S3 | https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth | scraped 2026-11-13T11:51:14Z
+
+Minimum for 1st investment: ₹100 Minimum for 2nd investment: ₹100 Minimum for SIP: ₹100
+
+==============================================================================
+SECTION 4: Exit load, stamp duty and tax
+==============================================================================
+Extraction method: Visible 'Exit load, stamp duty and tax' subsections
+Source: S3 | https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth | scraped 2026-11-13T11:51:14Z
+
+Exit load: Exit load of 1% if redeemed within 1 year Stamp duty on investment: 0.005% (from July 1st, 2020) Tax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.
+
+==============================================================================
+SECTION 5: Benchmark
+==============================================================================
+Extraction method: Visible 'Fund benchmark' row
+Source: S3 | https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth | scraped 2026-11-13T11:51:14Z
+
+Fund benchmark: NIFTY 500 Total Return Index
+
+==============================================================================
+SECTION 6: About the scheme and investment objective
+==============================================================================
+Extraction method: Visible 'About' and 'Investment Objective' accordion
+Source: S3 | https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth | scraped 2026-11-13T11:51:14Z
+
+HDFC Flexi Cap Direct Plan Growth is a Equity Mutual Fund Scheme launched by HDFC Mutual Fund. This scheme was made available to investors on 10 Dec 1999. Dhruv Muchhal is the Current Fund Manager of HDFC Flexi Cap Direct Plan Growth fund. The fund currently has an Asset Under Management(AUM) of ₹9,33,671 Cr and the Latest NAV as of 12 Nov 2026 is ₹2,374.13. The HDFC Flexi Cap Direct Plan Growth is rated Very High risk. Minimum SIP Investment is set to ₹100. Minimum Lumpsum Investment is ₹100. Exit load of 1% if redeemed within 1 year ; Investment Objective: The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments.
+
+==============================================================================
+MISSING FIELDS (recorded, not filled)
+==============================================================================
+- lock_in: No lock-in text is displayed on this page; only the ELSS page shows a lock-in pill.
+
+==============================================================================
+EXCLUDED CONTENT (not included in the curated text)
+==============================================================================
+- Return statistics strip: Performance/return figure; excluded from facts-only documents.
+- NAV return graph: Performance chart controls; no factual fund terms.
+- Return calculator: Hypothetical performance calculator; excluded by requirement 11.
+- Holdings: Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely.
+- Returns and rankings: Return comparison and ranking content; excluded by requirement 11.
+- Compare similar funds: Cross-fund recommendations/comparison; excluded.
+- Fund management: Manager biographies and 'also manages' scheme lists; not part of the approved fact set.
+- Fund house: AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication.
+
+==============================================================================
+NOTES
+==============================================================================
+- The page shows the risk level as 'Very High Risk' in a pill but never prints the word 'Riskometer'. The pill text is recorded as the riskometer level; no level was inferred.
+- Embedded JSON nfo_risk is 'Moderately High' while the visible risk pill is 'Very High Risk'. The visible pill is kept; nfo_risk was not used as the risk fact.
+
+==============================================================================
+EMBEDDED JSON CROSS-CHECK (verification only)
+==============================================================================
+- scheme_name: match (visible='HDFC Flexi Cap Direct Plan Growth', embedded='HDFC Flexi Cap Direct Plan Growth')
+- category: match (visible='Equity', embedded='Equity')
+- sub_category: match (visible='Flexi Cap', embedded='Flexi Cap')
+- plan_type: match (visible='Direct', embedded='Direct')
+- option_type: match (visible='Growth', embedded='Growth')
+- expense_ratio: match (visible='0.74%', embedded='0.74')
+- exit_load: match (visible='Exit load of 1% if redeemed within 1 year', embedded='Exit load of 1% if redeemed within 1 year\r\n')
+- benchmark: match (visible='NIFTY 500 Total Return Index', embedded='NIFTY 500 Total Return Index')
+- min_sip: match (visible='₹100', embedded=100)
+- aum: match (visible='₹1,10,441.27 Cr', embedded=110441.27)
+- lock_in_years: visible_missing (visible=None, embedded=None)

@@ -1,0 +1,95 @@
+HDFC Mutual Fund
+==============================================================================
+Source ID: S1
+Source URL: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+Config scheme name: HDFC Mutual Fund AMC Overview
+Page type: amc_overview
+Document title (visible): HDFC Mutual Fund
+Scraped at (UTC): 2026-11-13T11:51:08Z
+Loaded at (UTC): 2026-11-28T08:02:58Z
+Raw file: data/raw/s1_hdfc_amc_overview.html
+Raw SHA-256: 7f75eb2184eeba0c8edff7de687fec8aea32855f548fa89dd5d2af620ad2bac4
+SHA-256 matches scrape manifest: yes
+Visible page text length: 11,927 characters
+
+==============================================================================
+KEY FACTS
+==============================================================================
+- amc_name: HDFC Mutual Fund (embedded JSON=match)  [method: Visible AMC page <h1>]
+- aum: ₹9,33,671.14Cr  [method: Visible AMC info strip, 'AUM' item]
+- number_of_schemes: 84 (embedded JSON=match)  [method: Visible AMC info strip, 'No of Schemes' item]
+- amc_age: 26 years  [method: Visible AMC info strip, 'AMC Age' item]
+- asset_management_company: HDFC Mutual Fund (embedded JSON=match)  [method: Visible key-information row 'Asset management company name']
+- amc_incorporation_date: 10 Dec 1999 (embedded JSON=match)  [method: Visible key-information row 'AMC Incorporation Date']
+- sponsor_name: HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments) (embedded JSON=match)  [method: Visible key-information row 'Sponsor name']
+- trustee_organisation: HDFC Trustee Company Ltd (embedded JSON=match)  [method: Visible key-information row 'Trustee organisation']
+- trustees: Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director) (embedded JSON=match)  [method: Visible key-information row 'Name of trustees']
+- cio: Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra (embedded JSON=match)  [method: Visible key-information row 'CIO']
+- md: Mr. Navneet Munot (embedded JSON=match)  [method: Visible key-information row 'MD']
+- ceo: Navneet Munot(Chief Executive Officer) (embedded JSON=match)  [method: Visible key-information row 'CEO']
+- compliance_officer: Ms. Supriya Sapre (embedded JSON=match)  [method: Visible key-information row 'Compliance Officer']
+- investor_service_officer: Mr. Sameer Sakseria (embedded JSON=match)  [method: Visible key-information row 'Investor Service Officer']
+- total_aum: ₹9,33,671.14Cr (embedded JSON=match)  [method: Visible key-information row 'Total AUM (as of end of last quarter)']
+- address: "HDFC House", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020 (embedded JSON=match)  [method: Visible key-information row 'Address']
+
+==============================================================================
+SECTION 1: HDFC Mutual Fund - AMC overview
+==============================================================================
+Extraction method: Visible AMC header, AUM/scheme-count strip and overview paragraphs
+Source: S1 | https://groww.in/mutual-funds/amc/hdfc-mutual-funds | scraped 2026-11-13T11:51:08Z
+
+AMC name: HDFC Mutual Fund AUM: ₹9,33,671.14Cr No of Schemes: 84 AMC Age: 26 years HDFC Asset Management Company Ltd., or HDFC Mutual Fund, is currently the largest mutual fund and actively managed equity mutual fund in India. It is one of the most profitable asset management companies (AMC) in the country. The company serviced more than 75000 empanelled distribution partners through 210 branches spread across more than 200 cities in India. HDFC Asset Management Company Ltd. received approval to act as an AMC from SEBI back on 30 June 2000 under the registration number MF/044/00/6. It also offers portfolio management/non-binding investment advisory services since 18 September 2016 under the registration code PM /INP000000506 from SEBI.
+
+==============================================================================
+SECTION 2: List of HDFC Mutual Fund in India
+==============================================================================
+Extraction method: Visible scheme directory <table>; return columns deliberately omitted
+Source: S1 | https://groww.in/mutual-funds/amc/hdfc-mutual-funds | scraped 2026-11-13T11:51:08Z
+
+- Fund Name: HDFC Flexi Cap Direct Plan-Growth; Category: Equity; Risk: Very High; NAV: 2,374.13; Expense Ratio: 0.74; Rating: 5; Fund Size (in Cr): ₹1,10,441; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Defence Fund; Category: Equity; Risk: Very High; NAV: 30.58; Expense Ratio: 0.89; Rating: --; Fund Size (in Cr): ₹11,130; Exit Load: Exit load of 1%, if redeemed within 1 year. - Fund Name: HDFC Mid Cap Fund; Category: Equity; Risk: Very High; NAV: 230.66; Expense Ratio: 0.74; Rating: 4; Fund Size (in Cr): ₹1,00,687; Exit Load: Exit load of 1% if redeemed within 1 year. - Fund Name: HDFC Silver ETF FoF Direct-Growth; Category: Commodities; Risk: Very High; NAV: 29.59; Expense Ratio: 0.21; Rating: --; Fund Size (in Cr): ₹3,787; Exit Load: Exit load of 1%, if redeemed within 15 days. - Fund Name: HDFC Pharma And Healthcare Fund; Category: Equity; Risk: Very High; NAV: 23.56; Expense Ratio: 1.01; Rating: 5; Fund Size (in Cr): ₹3,665; Exit Load: Exit load of 1%, if redeemed within 30 days. - Fund Name: HDFC NIFTY 50 Index Fund; Category: Equity; Risk: Very High; NAV: 247.71; Expense Ratio: 0.29; Rating: 2; Fund Size (in Cr): ₹22,727; Exit Load: Exit load of 0.25% if redeemed within 3 days - Fund Name: HDFC Small Cap Fund; Category: Equity; Risk: Very High; NAV: 156.99; Expense Ratio: 0.79; Rating: 2; Fund Size (in Cr): ₹38,960; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Balanced Advantage Fund; Category: Hybrid; Risk: Very High; NAV: 584.78; Expense Ratio: 0.76; Rating: 5; Fund Size (in Cr): ₹1,01,431; Exit Load: Exit Load for units in excess of 15% of the investment,1% will be charged for redemption within 1 year. See more - Fund Name: HDFC Multi Cap Fund; Category: Equity; Risk: Very High; NAV: 20.10; Expense Ratio: 0.95; Rating: 2; Fund Size (in Cr): ₹19,080; Exit Load: Exit load of 1% if redeemed within 1 year. - Fund Name: HDFC BSE Sensex Index Fund; Category: Equity; Risk: Very High; NAV: 784.59; Expense Ratio: 0.22; Rating: 1; Fund Size (in Cr): ₹8,216; Exit Load: Exit load of 0.25% if redeemed within 3 days - Fund Name: HDFC Focused Fund; Category: Equity; Risk: Very High; NAV: 282.23; Expense Ratio: 0.83; Rating: 5; Fund Size (in Cr): ₹26,955; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Large Cap Fund; Category: Equity; Risk: Very High; NAV: 1,274.09; Expense Ratio: 1.0; Rating: 4; Fund Size (in Cr): ₹37,466; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Manufacturing Fund; Category: Equity; Risk: Very High; NAV: 12.39; Expense Ratio: 0.93; Rating: --; Fund Size (in Cr): ₹9,726; Exit Load: Exit load of 1%, if redeemed within 1 month. - Fund Name: HDFC Large & Mid Cap Fund; Category: Equity; Risk: Very High; NAV: 373.68; Expense Ratio: 0.91; Rating: 3; Fund Size (in Cr): ₹28,087; Exit Load: Exit load of 1% if redeemed within 1 year - Fund Name: HDFC Transportation and Logistics Fund; Category: Equity; Risk: Very High; NAV: 20.82; Expense Ratio: 1.14; Rating: --; Fund Size (in Cr): ₹2,004; Exit Load: Exit load of 1%, if redeemed within 30 days.
+
+==============================================================================
+SECTION 3: Key information about HDFC Mutual Fund
+==============================================================================
+Extraction method: Visible key-information <table> label/value rows
+Source: S1 | https://groww.in/mutual-funds/amc/hdfc-mutual-funds | scraped 2026-11-13T11:51:08Z
+
+- Mutual fund name: HDFC Mutual Fund - Asset management company name: HDFC Mutual Fund - AMC Incorporation Date: 10 Dec 1999 - Sponsor name: HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments) - Trustee organisation: HDFC Trustee Company Ltd - Name of trustees: Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director) - CIO: Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra - MD: Mr. Navneet Munot - CEO: Navneet Munot(Chief Executive Officer) - Compliance Officer: Ms. Supriya Sapre - Investor Service Officer: Mr. Sameer Sakseria - Total AUM (as of end of last quarter): ₹9,33,671.14Cr - Address: "HDFC House", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020
+
+==============================================================================
+MISSING FIELDS (recorded, not filled)
+==============================================================================
+(none)
+
+==============================================================================
+EXCLUDED CONTENT (not included in the curated text)
+==============================================================================
+- Navigation and footer links: Site chrome; not page content.
+- Returns calculator: Hypothetical performance tool; excluded by requirement 11.
+- Why invest with Groww ?: Promotional call-to-action; not a fund fact.
+- How to invest in HDFC Mutual Funds?: Generic how-to marketing content; not a fund fact.
+- Let's have a closer look: Promotional scheme blurbs built around returns; excluded by requirement 11.
+
+==============================================================================
+NOTES
+==============================================================================
+- The scheme directory table keeps 15 visible rows and omits these return columns: 1Y Returns, 3Y Returns, 5Y Returns, 7Y Returns, 10Y Returns.
+- The page states 'No of Schemes: 84' but its visible directory table lists 15 rows. Both values are recorded exactly as published; the loader does not reconcile or expand them.
+
+==============================================================================
+EMBEDDED JSON CROSS-CHECK (verification only)
+==============================================================================
+- amc_name: match (visible='HDFC Mutual Fund', embedded='HDFC Mutual Fund')
+- asset_management_company: match (visible='HDFC Mutual Fund', embedded='HDFC Mutual Fund')
+- amc_incorporation_date: match (visible='10 Dec 1999', embedded='1999-12-10T00:00')
+- sponsor_name: match (visible='HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)', embedded='HDFC Ltd.; Abrdn Investment Management Limited (AIML) erstwhile (Standard Life Investments)')
+- trustee_organisation: match (visible='HDFC Trustee Company Ltd', embedded='HDFC Trustee Company Ltd')
+- trustees: match (visible='Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director)', embedded='Mr. Vimal Bhandari (Chairman); Mr. V.Srinivasa Rangan (Director); Mr. Mehernosh Kapadia (Independent Director); Mr. Dindayal Jalan (Independent Director)')
+- cio: match (visible='Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra', embedded='Head – Equities: Chirag Setalvad, Head – Fixed Income: Shobhit Mehrotra')
+- md: match (visible='Mr. Navneet Munot', embedded='Mr. Navneet Munot')
+- ceo: match (visible='Navneet Munot(Chief Executive Officer)', embedded='Navneet Munot(Chief Executive Officer)')
+- compliance_officer: match (visible='Ms. Supriya Sapre', embedded='Ms. Supriya Sapre')
+- investor_service_officer: match (visible='Mr. Sameer Sakseria', embedded='Mr. Sameer Sakseria')
+- total_aum: match (visible='₹9,33,671.14Cr', embedded='933671.13933074')
+- address: match (visible='"HDFC House", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020', embedded='"HDFC House", 2nd Floor, H. T. Parekh Marg, 165-166, BackbayReclamation, Churchgate Mumbai 400020')
+- number_of_schemes: match (visible='84', embedded=84)

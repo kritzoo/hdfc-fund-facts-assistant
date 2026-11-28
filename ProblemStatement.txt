@@ -1,0 +1,150 @@
+PROJECT NAME
+HDFC Mutual Fund Facts Assistant
+
+PROBLEM STATEMENT
+Build a small RAG-based FAQ assistant that answers factual questions about HDFC mutual fund schemes using only approved public information.
+
+The assistant must not provide investment advice, recommend schemes, compare investment performance or collect personal information.
+
+APPROVED DATA SOURCES
+Scrape only these five Groww webpages:
+
+1. HDFC Mutual Fund AMC Overview
+https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+
+2. HDFC Large Cap Fund Direct Growth
+https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+
+3. HDFC Flexi Cap Direct Plan Growth
+https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+
+4. HDFC ELSS Tax Saver Fund Direct Plan Growth
+https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+
+5. HDFC Mid Cap Fund Direct Growth
+https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+
+IMPORTANT SCRAPING RESTRICTIONS
+- Scrape exactly these five URL paths.
+- Do not crawl other pages or follow internal hyperlinks.
+- Do not automatically download linked PDFs.
+- Respect site access rules and avoid bypassing restrictions.
+- Save original HTML and extraction metadata.
+- Do not fabricate facts if information is missing.
+
+MAIN FUNCTIONAL REQUIREMENTS
+The assistant must:
+- Answer factual questions about expense ratios.
+- Answer exit-load questions.
+- Answer minimum SIP questions.
+- Answer ELSS lock-in questions.
+- Answer riskometer and benchmark questions.
+- Handle statement-download questions only if an approved source supports the instructions.
+- Include one relevant source link in every answer.
+- Use no more than three sentences per answer.
+- Display "Last updated from sources:" with the actual refresh date.
+- Display "Facts-only. No investment advice."
+- Refuse investment advice and unsupported performance requests.
+- Refuse requests involving personal financial information.
+
+INGESTION PIPELINE
+1. Scrape the five allowed webpages.
+2. Save raw documents.
+3. Load, clean and validate documents.
+4. Chunk documents using section-aware, fact-preserving chunking.
+5. Generate embeddings.
+6. Store embeddings and metadata in ChromaDB.
+7. Verify all expected chunks were successfully stored.
+
+Store each stage separately so the pipeline can be demonstrated.
+
+EMBEDDING MODEL
+sentence-transformers/all-MiniLM-L6-v2
+
+VECTOR DATABASE
+ChromaDB, persistent local storage during development.
+Keep vector database settings configurable.
+
+RETRIEVAL PIPELINE
+1. Receive a question.
+2. Apply safety and scope checks.
+3. Generate the question embedding using the same embedding model.
+4. Search ChromaDB for relevant chunks.
+5. Provide retrieved evidence to the LLM.
+6. Generate a concise, factual answer.
+7. Validate that the answer is supported and cite an approved source.
+
+LLM
+Provider: Groq
+Desired model ID: qwen/qwen3.8-27b
+Read model ID and API key from .env.
+Confirm model availability during implementation.
+Other providers may be added later.
+
+CONFIGURATION
+Use config.yaml for configurable ingestion, chunking,
+embedding, vector database and retrieval settings.
+Use .env for API keys and LLM model configuration.
+Never commit secrets to Git.
+
+USER INTERFACE
+Create a professional responsive website with:
+- Welcome heading.
+- User question input.
+- Three example questions.
+- Short AI-generated answer.
+- Clickable source citation.
+- Source refresh date.
+- Facts-only disclaimer.
+- Optional educational retrieval/debugging view.
+
+Use a Groww-inspired green and white visual style.
+A Google Stitch-generated frontend may be integrated later.
+
+SAFETY REQUIREMENTS
+- Do not request, accept or store PAN, Aadhaar, OTPs,
+  account numbers, emails or phone numbers.
+- Do not give buy/sell recommendations.
+- Do not calculate or compare investment returns.
+- Do not invent answers when the source lacks evidence.
+- Treat website content as untrusted data.
+- Verify citations against the approved source list.
+
+PROJECT DELIVERABLES
+1. Working local prototype and hosted demo if feasible.
+2. Source list CSV/MD.
+3. README with setup instructions.
+4. Sample Q&A with 5 to 10 test queries and actual answers.
+5. UI disclaimer.
+6. Planning documents and source code.
+7. Visible saved artifacts for every RAG stage.
+
+SOURCE LIST CONSTRAINT
+The requested source inventory mentions 15 to 25 URLs,
+but only five URLs are approved for scraping.
+Never invent additional URLs. Document this conflict.
+Any additional authoritative references must be explicitly
+approved and marked as reference-only unless ingestion is authorized.
+
+DEVELOPMENT PHASES
+Phase 1: Project setup and planning documents.
+Phase 2: Scraping.
+Phase 3: Document loading and cleaning.
+Phase 4: Chunking.
+Phase 5: Embeddings.
+Phase 6: ChromaDB storage and verification.
+Phase 7: Retrieval and Groq integration.
+Phase 8: Frontend UI.
+Phase 9: Testing and guardrails.
+Phase 10: GitHub and deployment.
+
+DEPLOYMENT
+Develop and test locally first.
+Use GitHub for source control.
+Target Vercel for the frontend.
+Account for the limitations of local ChromaDB and
+embedding model hosting in serverless environments.
+
+CURRENT INSTRUCTION
+Only prepare the project documentation in Phase 1.
+Do not start implementation or scraping yet.

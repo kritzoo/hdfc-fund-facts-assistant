@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.log
+
+# Environment files must never contain secrets. VITE_ values are public.
+.env
+.env.*
+!.env.example

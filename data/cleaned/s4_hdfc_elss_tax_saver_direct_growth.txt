@@ -1,0 +1,123 @@
+HDFC ELSS Tax Saver Fund Direct Plan Growth
+==============================================================================
+Source ID: S4
+Source URL: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+Config scheme name: HDFC ELSS Tax Saver Fund Direct Plan Growth
+Page type: scheme
+Document title (visible): HDFC ELSS Tax Saver Fund Direct Plan Growth
+Scraped at (UTC): 2026-11-13T11:51:17Z
+Loaded at (UTC): 2026-11-28T08:02:58Z
+Raw file: data/raw/s4_hdfc_elss_tax_saver_direct_growth.html
+Raw SHA-256: 7cc2932727cc80e0ea4a094df48a84090bde61e8948609f9ad40e1a9e2975f4c
+SHA-256 matches scrape manifest: yes
+Visible page text length: 8,042 characters
+
+==============================================================================
+KEY FACTS
+==============================================================================
+- scheme_name: HDFC ELSS Tax Saver Fund Direct Plan Growth (embedded JSON=match)  [method: Visible page <h1>]
+- plan_type: Direct (embedded JSON=match)  [method: Parsed from the visible page <h1> ('Direct')]
+- option_type: Growth (embedded JSON=match)  [method: Parsed from the visible page <h1> ('Growth')]
+- category: Equity (embedded JSON=match)  [method: Visible category pill in the page header]
+- sub_category: ELSS (embedded JSON=match)  [method: Visible sub-category pill in the page header]
+- riskometer_level: Very High Risk  [method: Visible risk pill in the page header (page does not print the word 'Riskometer')]
+- lock_in: ELSS • 3Y Lock-in (years=3; embedded JSON=match)  [method: Visible header pill containing 'Lock-in']
+- nav_as_of: 12 Nov '26  [method: Visible fund-details label 'NAV: <date>']
+- nav_value: ₹1,555.59  [method: Visible fund-details value next to the NAV label]
+- aum: ₹15,108.43 Cr (embedded JSON=match)  [method: Visible fund-details label 'Fund size (AUM)']
+- expense_ratio: 1.18% (embedded JSON=match)  [method: Visible fund-details label 'Expense ratio']
+- rating: 5  [method: Visible fund-details label 'Rating']
+- min_sip: ₹500 (embedded JSON=match)  [method: Visible 'Minimum investments' block, 'Min. for SIP' row]
+- min_first_investment: ₹500  [method: Visible 'Minimum investments' block, 'Min. for 1st investment' row]
+- min_second_investment: ₹500  [method: Visible 'Minimum investments' block, 'Min. for 2nd investment' row]
+- exit_load: Nil (embedded JSON=match)  [method: Visible 'Exit load' subsection]
+- stamp_duty: 0.005% (from July 1st, 2020)  [method: Visible 'Stamp duty on investment' subsection]
+- tax_implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.  [method: Visible 'Tax implication' subsection]
+- benchmark: NIFTY 500 Total Return Index (embedded JSON=match)  [method: Visible 'Fund benchmark' row]
+- investment_objective: The scheme seeks to generate capital appreciation / income from a portfolio, comprising predominantly of equity & equity related instruments.  [method: Visible 'Investment Objective' block]
+
+==============================================================================
+SECTION 1: Scheme identity and classification
+==============================================================================
+Extraction method: Visible header <h1> and category/risk/lock-in pills
+Source: S4 | https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth | scraped 2026-11-13T11:51:17Z
+
+Scheme name: HDFC ELSS Tax Saver Fund Direct Plan Growth Plan: Direct Option: Growth Category: Equity Sub-category: ELSS Riskometer level: Very High Risk Lock-in: ELSS • 3Y Lock-in
+
+==============================================================================
+SECTION 2: Key fund facts
+==============================================================================
+Extraction method: Visible fund-details strip (labels and adjacent values)
+Source: S4 | https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth | scraped 2026-11-13T11:51:17Z
+
+NAV as of: 12 Nov '26 NAV: ₹1,555.59 Fund size (AUM): ₹15,108.43 Cr Expense ratio: 1.18% Rating: 5
+
+==============================================================================
+SECTION 3: Minimum investment amounts
+==============================================================================
+Extraction method: Visible 'Minimum investments' block
+Source: S4 | https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth | scraped 2026-11-13T11:51:17Z
+
+Minimum for 1st investment: ₹500 Minimum for 2nd investment: ₹500 Minimum for SIP: ₹500
+
+==============================================================================
+SECTION 4: Exit load, stamp duty and tax
+==============================================================================
+Extraction method: Visible 'Exit load, stamp duty and tax' subsections
+Source: S4 | https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth | scraped 2026-11-13T11:51:17Z
+
+Exit load: Nil Stamp duty on investment: 0.005% (from July 1st, 2020) Tax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.
+
+==============================================================================
+SECTION 5: Benchmark
+==============================================================================
+Extraction method: Visible 'Fund benchmark' row
+Source: S4 | https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth | scraped 2026-11-13T11:51:17Z
+
+Fund benchmark: NIFTY 500 Total Return Index
+
+==============================================================================
+SECTION 6: About the scheme and investment objective
+==============================================================================
+Extraction method: Visible 'About' and 'Investment Objective' accordion
+Source: S4 | https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth | scraped 2026-11-13T11:51:17Z
+
+HDFC ELSS Tax Saver Fund Direct Plan Growth is a Equity Mutual Fund Scheme launched by HDFC Mutual Fund. This scheme was made available to investors on 10 Dec 1999. Amar Kalkundrikar is the Current Fund Manager of HDFC ELSS Tax Saver Fund Direct Plan Growth fund. The fund currently has an Asset Under Management(AUM) of ₹9,33,671 Cr and the Latest NAV as of 12 Nov 2026 is ₹1,555.59. The HDFC ELSS Tax Saver Fund Direct Plan Growth is rated Very High risk. Minimum SIP Investment is set to ₹500. Minimum Lumpsum Investment is ₹500. ; Investment Objective: The scheme seeks to generate capital appreciation / income from a portfolio, comprising predominantly of equity & equity related instruments.
+
+==============================================================================
+MISSING FIELDS (recorded, not filled)
+==============================================================================
+(none)
+
+==============================================================================
+EXCLUDED CONTENT (not included in the curated text)
+==============================================================================
+- Return statistics strip: Performance/return figure; excluded from facts-only documents.
+- NAV return graph: Performance chart controls; no factual fund terms.
+- Return calculator: Hypothetical performance calculator; excluded by requirement 11.
+- Holdings: Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely.
+- Returns and rankings: Return comparison and ranking content; excluded by requirement 11.
+- Compare similar funds: Cross-fund recommendations/comparison; excluded.
+- Fund management: Manager biographies and 'also manages' scheme lists; not part of the approved fact set.
+- Fund house: AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication.
+
+==============================================================================
+NOTES
+==============================================================================
+- The page shows the risk level as 'Very High Risk' in a pill but never prints the word 'Riskometer'. The pill text is recorded as the riskometer level; no level was inferred.
+- Embedded JSON nfo_risk is 'Moderately High' while the visible risk pill is 'Very High Risk'. The visible pill is kept; nfo_risk was not used as the risk fact.
+
+==============================================================================
+EMBEDDED JSON CROSS-CHECK (verification only)
+==============================================================================
+- scheme_name: match (visible='HDFC ELSS Tax Saver Fund Direct Plan Growth', embedded='HDFC ELSS Tax Saver Fund Direct Plan Growth')
+- category: match (visible='Equity', embedded='Equity')
+- sub_category: match (visible='ELSS', embedded='ELSS')
+- plan_type: match (visible='Direct', embedded='Direct')
+- option_type: match (visible='Growth', embedded='Growth')
+- expense_ratio: match (visible='1.18%', embedded='1.18')
+- exit_load: match (visible='Nil', embedded='Nil')
+- benchmark: match (visible='NIFTY 500 Total Return Index', embedded='NIFTY 500 Total Return Index')
+- min_sip: match (visible='₹500', embedded=500)
+- aum: match (visible='₹15,108.43 Cr', embedded=15108.43)
+- lock_in_years: match (visible='3', embedded=3)

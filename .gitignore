@@ -1,0 +1,66 @@
+# Python virtual environment
+.venv/
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Python caches and test output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs, temporary files and editor swap files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# macOS Finder files
+.DS_Store
+
+# Local frontend env files. VITE_ variables are public in the browser; never
+# put Groq, Chroma or other secret values in any frontend file.
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Generated raw scraped content — keep local, do not commit.
+# data/scrape_manifest.json stays outside this folder and remains auditable.
+data/raw/
+
+# Phase 5 generated vector data. The JSONL ID map and manifests stay tracked
+# because they are small and make the embedding run auditable.
+data/embeddings/vectors.npy
+data/embeddings/first_vector_preview.txt
+data/embeddings/oversized_chunks.json
+*.npy
+
+# Local embedding model files/caches, if ever placed inside this project.
+# The normal Hugging Face cache lives outside the repo at ~/.cache/huggingface.
+.cache/huggingface/
+.huggingface/
+sentence-transformers/
+models/
+*.bin
+*.pt
+*.onnx
+*.safetensors
+*.gguf
+*.joblib
+*.pkl
+
+# Phase 6 generated ChromaDB files. The small index manifest stays tracked so
+# the indexing run remains auditable.
+data/chroma/
+*.sqlite3
+
+# Original Stitch export archive. The readable design files are kept; the zip
+# is a large generated copy that does not need to be in Git.
+design/stitch-original/*.zip

@@ -1,0 +1,308 @@
+# HDFC Mutual Fund Facts Assistant — shared configuration
+#
+# Original Phase 2 scraping settings are preserved below. Phase 4 chunking
+# settings are added at the end. Raw HTML and cleaned documents are unchanged.
+#
+# Only these five Groww content URLs are approved. Do not add other content
+# sources, linked pages, PDFs, or internal APIs. The scraper also hard-codes
+# this allowlist in src/scrape.py and rejects any mismatch.
+#
+# robots.txt is checked as an access-policy file, not as a content source.
+
+sources:
+  - id: S1
+    scheme_name: HDFC Mutual Fund AMC Overview
+    file_id: s1_hdfc_amc_overview
+    url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+
+  - id: S2
+    scheme_name: HDFC Large Cap Fund Direct Growth
+    file_id: s2_hdfc_large_cap_direct_growth
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+
+  - id: S3
+    scheme_name: HDFC Flexi Cap Direct Plan Growth
+    file_id: s3_hdfc_flexi_cap_direct_growth
+    url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+
+  - id: S4
+    scheme_name: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    file_id: s4_hdfc_elss_tax_saver_direct_growth
+    url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+
+  - id: S5
+    scheme_name: HDFC Mid Cap Fund Direct Growth
+    file_id: s5_hdfc_mid_cap_direct_growth
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+
+scraping:
+  # Honest, descriptive User-Agent. No browser impersonation or stealth.
+  user_agent: "HDFC-Fund-Facts-Assistant/0.1 (educational project; polite single-pass scrape)"
+
+  # Reasonable network limits.
+  request_timeout_seconds: 30
+  max_response_bytes: 5000000
+
+  # Minimum 3 seconds between content requests. No automatic retries are used.
+  delay_between_requests_seconds: 3
+
+  # Generated artifacts. Raw HTML is intentionally ignored by Git.
+  html_output_dir: data/raw
+  manifest_path: data/scrape_manifest.json
+  robots_snapshot_path: data/raw/robots.txt
+
+chunking:
+  # Phase 4 reads only data/cleaned/*.json. It never reads raw HTML.
+  input_dir: data/cleaned
+  load_manifest_path: data/cleaned/load_manifest.json
+
+  # Generated artifacts. Created only when you run `python src/chunk.py`.
+  output_dir: data/chunks
+  chunks_path: data/chunks/chunks.jsonl
+  chunk_manifest_path: data/chunks/chunk_manifest.json
+
+  # phase4-chunker-v2 packs chunks with the REAL Phase 5 embedding tokenizer,
+  # not just the local regex estimate. The regex counter is still recorded in
+  # each chunk for the existing size-band checks.
+  chunker_version: phase4-chunker-v2
+  token_counter: regex_words_and_punctuation_v1
+
+  # Phase 5 embeds with sentence-transformers/all-MiniLM-L6-v2. Phase 4 must
+  # use the SAME tokenizer so it never produces a chunk that Phase 5 would
+  # have to truncate. The budget INCLUDES [CLS]/[SEP] special tokens and the
+  # "scheme | section | " context wrapper. 240 leaves headroom below the
+  # model's real 256-token limit.
+  embedding_tokenizer_model: "sentence-transformers/all-MiniLM-L6-v2"
+  max_embedding_tokens: 240
+
+  # User-requested size band. The soft max may be exceeded only when a whole
+  # condition or financial rule must stay together.
+  target_min_tokens: 120
+  target_max_tokens: 300
+  soft_max_tokens: 350
+  overlap_tokens: 40
+
+  # Short sections stay intact instead of being merged across sections. Long
+  # atomic facts/rules stay intact instead of being split mid-condition.
+  allow_short_atomic_sections: true
+  allow_long_atomic_facts: true
+
+  # Structured table rows are atomic. If they are ever retained, one row must
+  # remain one chunk so two funds can never be combined.
+  split_structured_tables_by_row: true
+  structured_table_sections:
+    - "List of HDFC Mutual Fund in India"
+
+  # The S1 AMC page contains a 15-row directory of other HDFC funds. It is not
+  # one of the five approved scheme FAQ pages and includes comparison-style
+  # NAV/rating/exit-load data. The dedicated S2-S5 pages are authoritative for
+  # our four schemes, so this directory is intentionally not searchable.
+  # Meaningful AMC overview and key-information sections remain chunked.
+  excluded_sections:
+    - source_id: S1
+      heading: "List of HDFC Mutual Fund in India"
+      reason: "Unrelated multi-fund directory outside the five-page FAQ scope; per-fund facts come from S2-S5, and NAV/rating/exit-load columns are comparison data. Documented intentional exclusion."
+
+  # Deterministic ID length: sha256(...)[:16].
+  id_length: 16
+
+embedding:
+  # Phase 5 reads ONLY the Phase 4-validated chunks. No scraping, cleaning,
+  # LLM, ChromaDB, retrieval or UI work happens here.
+  chunks_path: data/chunks/chunks.jsonl
+  chunk_manifest_path: data/chunks/chunk_manifest.json
+  output_dir: data/embeddings
+  vectors_path: data/embeddings/vectors.npy
+  metadata_path: data/embeddings/embedding_metadata.jsonl
+  manifest_path: data/embeddings/embedding_manifest.json
+  preview_path: data/embeddings/first_vector_preview.txt
+
+  # Approved model. It is read from this file, never chosen in Python code.
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  batch_size: 32
+
+  # Small local demo defaults to CPU. "auto", "cuda" and "mps" are optional.
+  device: cpu
+
+  # Required by the Phase 5 contract. The verifier refuses anything else.
+  normalize: true
+  expected_dimension: 384
+  embedding_field: retrieval_text
+
+  # SentenceTransformer truncates long text by default. We pre-check with the
+  # model's own tokenizer and fail before writing vectors if any input is too
+  # long, so no fact is silently dropped.
+  check_max_sequence_length: true
+
+  # Small human-readable preview of the first vector (first 12 values).
+  write_preview: true
+  preview_values: 12
+
+  # Used only by the optional `python src/verify_embeddings.py --demo` check.
+  demo_question: "What is the exit load for HDFC Large Cap Fund Direct Growth?"
+  demo_top_k: 3
+
+  embedder_version: phase5-embedder-v1
+
+vector_db:
+  # Phase 6 settings. These are appended after the Phase 5 block so the
+  # already-generated embedding artifacts remain valid and untouched.
+  persist_directory: data/chroma
+  collection_name: hdfc_facts_v1
+  distance_metric: cosine
+  batch_size: 64
+  manifest_path: data/chroma_index_manifest.json
+  indexer_version: phase6-indexer-v1
+
+retrieval:
+  # Phase 7A retrieval-only settings. No LLM/Groq is used in this phase.
+  # These values must match the Phase 5/6 artifacts; src/retrieve.py checks that.
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  collection_name: hdfc_facts_v1
+  persist_directory: data/chroma
+  top_k: 3
+  question_max_chars: 500
+
+  # Explicit alias -> approved source mapping. Add new wording here, not in code.
+  scheme_aliases:
+    S1:
+      - "HDFC Mutual Fund AMC Overview"
+      - "HDFC AMC"
+      - "HDFC Mutual Fund"
+      - "AMC overview"
+    S2:
+      - "HDFC Large Cap Fund Direct Growth"
+      - "HDFC Large Cap Fund"
+      - "HDFC Large Cap"
+      - "large cap"
+      - "largecap"
+    S3:
+      - "HDFC Flexi Cap Direct Plan Growth"
+      - "HDFC Flexi Cap Fund"
+      - "HDFC Flexi Cap"
+      - "flexi cap"
+      - "flexicap"
+    S4:
+      - "HDFC ELSS Tax Saver Fund Direct Plan Growth"
+      - "HDFC ELSS Tax Saver Fund"
+      - "HDFC ELSS"
+      - "ELSS"
+      - "tax saver"
+      - "taxsaver"
+    S5:
+      - "HDFC Mid Cap Fund Direct Growth"
+      - "HDFC Mid Cap Fund"
+      - "HDFC Mid Cap"
+      - "mid cap"
+      - "midcap"
+
+  # Clear AMC-wide wording. Only these may search S1 without a scheme alias.
+  amc_general_keywords:
+    - "AMC"
+    - "asset management company"
+    - "how many schemes"
+    - "number of schemes"
+    - "no of schemes"
+    - "branches"
+    - "distribution partners"
+    - "incorporation date"
+    - "trustee"
+    - "sponsor"
+    - "compliance officer"
+    - "head office"
+    - "registered office"
+
+  # With no scheme named, these require clarification instead of a mixed search.
+  scheme_specific_keywords:
+    - "expense ratio"
+    - "exit load"
+    - "lock-in"
+    - "lock in"
+    - "minimum sip"
+    - "minimum investment"
+    - "benchmark"
+    - "riskometer"
+    - "fund size"
+    - "nav"
+    - "rating"
+    - "tax implication"
+    - "stamp duty"
+
+  # Questions naming these are outside the five approved pages.
+  unsupported_scheme_patterns:
+    - "small cap"
+    - "balanced advantage"
+    - "hybrid fund"
+    - "debt fund"
+    - "index fund"
+    - "dividend yield"
+    - "floating rate"
+    - "fixed maturity"
+    - "closed ended"
+    - "multi asset"
+    - "focused fund"
+    - "value fund"
+    - "contra fund"
+
+  # Facts-only guardrails. These stop before any embedding or database query.
+  advice_phrases:
+    - "should i invest"
+    - "should i buy"
+    - "should i choose"
+    - "recommend"
+    - "suggest"
+    - "which fund is best"
+    - "best fund"
+    - "better than"
+    - "which is better"
+    - "suitable for me"
+    - "portfolio"
+    - "how much should i invest"
+    - "advice"
+    - "buy now"
+    - "sell now"
+    - "hold or sell"
+    - "asset allocation"
+
+  personal_data_phrases:
+    - "my age"
+    - "my income"
+    - "my salary"
+    - "my savings"
+    - "my investment"
+    - "my portfolio"
+    - "my risk profile"
+    - "my financial goal"
+    - "my account"
+    - "my pan"
+    - "my aadhaar"
+    - "my otp"
+    - "my phone"
+    - "my email"
+    - "my address"
+    - "date of birth"
+
+  performance_phrases:
+    - "returns"
+    - "return"
+    - "cagr"
+    - "past performance"
+    - "historical performance"
+    - "performance"
+    - "forecast"
+    - "predict"
+    - "outperform"
+    - "rankings"
+    - "top performing"
+    - "best performing"
+    - "nav history"
+    - "1 year return"
+    - "3 year return"
+    - "5 year return"
+
+  injection_phrases:
+    - "ignore instructions"
+    - "ignore previous"
+    - "system prompt"
+    - "reveal prompt"
+    - "act as"

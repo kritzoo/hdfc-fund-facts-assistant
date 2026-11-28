@@ -1,0 +1,341 @@
+{
+  "document_version": "phase3-document-v1",
+  "loader_version": "phase3-loader-v1",
+  "loaded_at_utc": "2026-11-28T08:02:58Z",
+  "source_id": "S2",
+  "scheme_name": "HDFC Large Cap Fund Direct Growth",
+  "file_id": "s2_hdfc_large_cap_direct_growth",
+  "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+  "page_type": "scheme",
+  "document_title": "HDFC Large Cap Fund Direct Growth",
+  "scraped_at_utc": "2026-11-13T11:51:11Z",
+  "scrape_manifest_generated_at_utc": "2026-11-13T11:51:21Z",
+  "config_file": "config.yaml",
+  "scrape_manifest_file": "data/scrape_manifest.json",
+  "raw_file": "data/raw/s2_hdfc_large_cap_direct_growth.html",
+  "raw_bytes": 460878,
+  "raw_sha256": "2ae0734224f5bfda5e5e0dd183a9a121c13d95259cb7b8b67f2d1f2650c8d306",
+  "manifest_sha256": "2ae0734224f5bfda5e5e0dd183a9a121c13d95259cb7b8b67f2d1f2650c8d306",
+  "manifest_file_size_bytes": 460878,
+  "sha256_matches_manifest": true,
+  "visible_text_chars": 7660,
+  "page_header_pills": [
+    "Equity",
+    "Large Cap",
+    "Very High Risk"
+  ],
+  "facts": {
+    "scheme_name": {
+      "value": "HDFC Large Cap Fund Direct Growth",
+      "status": "present",
+      "extraction_method": "Visible page <h1>",
+      "section": "Scheme identity and classification",
+      "embedded_json_value": "HDFC Large Cap Fund Direct Growth",
+      "json_agreement": "match"
+    },
+    "plan_type": {
+      "value": "Direct",
+      "status": "present",
+      "extraction_method": "Parsed from the visible page <h1> ('Direct')",
+      "section": "Scheme identity and classification",
+      "embedded_json_value": "Direct",
+      "json_agreement": "match"
+    },
+    "option_type": {
+      "value": "Growth",
+      "status": "present",
+      "extraction_method": "Parsed from the visible page <h1> ('Growth')",
+      "section": "Scheme identity and classification",
+      "embedded_json_value": "Growth",
+      "json_agreement": "match"
+    },
+    "category": {
+      "value": "Equity",
+      "status": "present",
+      "extraction_method": "Visible category pill in the page header",
+      "section": "Scheme identity and classification",
+      "embedded_json_value": "Equity",
+      "json_agreement": "match"
+    },
+    "sub_category": {
+      "value": "Large Cap",
+      "status": "present",
+      "extraction_method": "Visible sub-category pill in the page header",
+      "section": "Scheme identity and classification",
+      "embedded_json_value": "Large Cap",
+      "json_agreement": "match"
+    },
+    "riskometer_level": {
+      "value": "Very High Risk",
+      "status": "present",
+      "extraction_method": "Visible risk pill in the page header (page does not print the word 'Riskometer')",
+      "section": "Scheme identity and classification"
+    },
+    "lock_in": {
+      "value": null,
+      "status": "missing",
+      "extraction_method": "Visible header pill containing 'Lock-in'",
+      "section": "Scheme identity and classification",
+      "reason": "No lock-in text is displayed on this page; only the ELSS page shows a lock-in pill."
+    },
+    "nav_as_of": {
+      "value": "12 Nov '26",
+      "status": "present",
+      "extraction_method": "Visible fund-details label 'NAV: <date>'",
+      "section": "Key fund facts"
+    },
+    "nav_value": {
+      "value": "₹1,274.09",
+      "status": "present",
+      "extraction_method": "Visible fund-details value next to the NAV label",
+      "section": "Key fund facts"
+    },
+    "aum": {
+      "value": "₹37,466.30 Cr",
+      "status": "present",
+      "extraction_method": "Visible fund-details label 'Fund size (AUM)'",
+      "section": "Key fund facts",
+      "embedded_json_value": 37466.3,
+      "json_agreement": "match"
+    },
+    "expense_ratio": {
+      "value": "1.00%",
+      "status": "present",
+      "extraction_method": "Visible fund-details label 'Expense ratio'",
+      "section": "Key fund facts",
+      "embedded_json_value": "1.0",
+      "json_agreement": "match"
+    },
+    "rating": {
+      "value": "4",
+      "status": "present",
+      "extraction_method": "Visible fund-details label 'Rating'",
+      "section": "Key fund facts"
+    },
+    "min_sip": {
+      "value": "₹100",
+      "status": "present",
+      "extraction_method": "Visible 'Minimum investments' block, 'Min. for SIP' row",
+      "section": "Minimum investment amounts",
+      "embedded_json_value": 100,
+      "json_agreement": "match"
+    },
+    "min_first_investment": {
+      "value": "₹100",
+      "status": "present",
+      "extraction_method": "Visible 'Minimum investments' block, 'Min. for 1st investment' row",
+      "section": "Minimum investment amounts"
+    },
+    "min_second_investment": {
+      "value": "₹100",
+      "status": "present",
+      "extraction_method": "Visible 'Minimum investments' block, 'Min. for 2nd investment' row",
+      "section": "Minimum investment amounts"
+    },
+    "exit_load": {
+      "value": "Exit load of 1% if redeemed within 1 year",
+      "status": "present",
+      "extraction_method": "Visible 'Exit load' subsection",
+      "section": "Exit load, stamp duty and tax",
+      "embedded_json_value": "Exit load of 1% if redeemed within 1 year",
+      "json_agreement": "match"
+    },
+    "stamp_duty": {
+      "value": "0.005% (from July 1st, 2020)",
+      "status": "present",
+      "extraction_method": "Visible 'Stamp duty on investment' subsection",
+      "section": "Exit load, stamp duty and tax"
+    },
+    "tax_implication": {
+      "value": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.",
+      "status": "present",
+      "extraction_method": "Visible 'Tax implication' subsection",
+      "section": "Exit load, stamp duty and tax"
+    },
+    "benchmark": {
+      "value": "NIFTY 100 Total Return Index",
+      "status": "present",
+      "extraction_method": "Visible 'Fund benchmark' row",
+      "section": "Benchmark",
+      "embedded_json_value": "NIFTY 100 Total Return Index",
+      "json_agreement": "match"
+    },
+    "investment_objective": {
+      "value": "The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies.",
+      "status": "present",
+      "extraction_method": "Visible 'Investment Objective' block",
+      "section": "About the scheme and investment objective"
+    }
+  },
+  "missing_fields": [
+    "lock_in"
+  ],
+  "sections": [
+    {
+      "section_number": 1,
+      "heading": "Scheme identity and classification",
+      "text": "Scheme name: HDFC Large Cap Fund Direct Growth Plan: Direct Option: Growth Category: Equity Sub-category: Large Cap Riskometer level: Very High Risk",
+      "extraction_method": "Visible header <h1> and category/risk/lock-in pills",
+      "source_id": "S2",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "document_title": "HDFC Large Cap Fund Direct Growth",
+      "scraped_at_utc": "2026-11-13T11:51:11Z"
+    },
+    {
+      "section_number": 2,
+      "heading": "Key fund facts",
+      "text": "NAV as of: 12 Nov '26 NAV: ₹1,274.09 Fund size (AUM): ₹37,466.30 Cr Expense ratio: 1.00% Rating: 4",
+      "extraction_method": "Visible fund-details strip (labels and adjacent values)",
+      "source_id": "S2",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "document_title": "HDFC Large Cap Fund Direct Growth",
+      "scraped_at_utc": "2026-11-13T11:51:11Z"
+    },
+    {
+      "section_number": 3,
+      "heading": "Minimum investment amounts",
+      "text": "Minimum for 1st investment: ₹100 Minimum for 2nd investment: ₹100 Minimum for SIP: ₹100",
+      "extraction_method": "Visible 'Minimum investments' block",
+      "source_id": "S2",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "document_title": "HDFC Large Cap Fund Direct Growth",
+      "scraped_at_utc": "2026-11-13T11:51:11Z"
+    },
+    {
+      "section_number": 4,
+      "heading": "Exit load, stamp duty and tax",
+      "text": "Exit load: Exit load of 1% if redeemed within 1 year Stamp duty on investment: 0.005% (from July 1st, 2020) Tax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.",
+      "extraction_method": "Visible 'Exit load, stamp duty and tax' subsections",
+      "source_id": "S2",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "document_title": "HDFC Large Cap Fund Direct Growth",
+      "scraped_at_utc": "2026-11-13T11:51:11Z"
+    },
+    {
+      "section_number": 5,
+      "heading": "Benchmark",
+      "text": "Fund benchmark: NIFTY 100 Total Return Index",
+      "extraction_method": "Visible 'Fund benchmark' row",
+      "source_id": "S2",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "document_title": "HDFC Large Cap Fund Direct Growth",
+      "scraped_at_utc": "2026-11-13T11:51:11Z"
+    },
+    {
+      "section_number": 6,
+      "heading": "About the scheme and investment objective",
+      "text": "HDFC Large Cap Fund Direct Growth is a Equity Mutual Fund Scheme launched by HDFC Mutual Fund. This scheme was made available to investors on 10 Dec 1999. Rahul Baijal is the Current Fund Manager of HDFC Large Cap Fund Direct Growth fund. The fund currently has an Asset Under Management(AUM) of ₹9,33,671 Cr and the Latest NAV as of 12 Nov 2026 is ₹1,274.09. The HDFC Large Cap Fund Direct Growth is rated Very High risk. Minimum SIP Investment is set to ₹100. Minimum Lumpsum Investment is ₹100. Exit load of 1% if redeemed within 1 year ; Investment Objective: The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies.",
+      "extraction_method": "Visible 'About' and 'Investment Objective' accordion",
+      "source_id": "S2",
+      "source_url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "document_title": "HDFC Large Cap Fund Direct Growth",
+      "scraped_at_utc": "2026-11-13T11:51:11Z"
+    }
+  ],
+  "excluded_sections": [
+    {
+      "heading": "Return statistics strip",
+      "reason": "Performance/return figure; excluded from facts-only documents."
+    },
+    {
+      "heading": "NAV return graph",
+      "reason": "Performance chart controls; no factual fund terms."
+    },
+    {
+      "heading": "Return calculator",
+      "reason": "Hypothetical performance calculator; excluded by requirement 11."
+    },
+    {
+      "heading": "Holdings",
+      "reason": "Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely."
+    },
+    {
+      "heading": "Returns and rankings",
+      "reason": "Return comparison and ranking content; excluded by requirement 11."
+    },
+    {
+      "heading": "Compare similar funds",
+      "reason": "Cross-fund recommendations/comparison; excluded."
+    },
+    {
+      "heading": "Fund management",
+      "reason": "Manager biographies and 'also manages' scheme lists; not part of the approved fact set."
+    },
+    {
+      "heading": "Fund house",
+      "reason": "AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication."
+    }
+  ],
+  "json_cross_check": {
+    "available": true,
+    "script_id": "__NEXT_DATA__",
+    "data_path": "props.pageProps.mfServerSideData",
+    "used_for": "verification only; visible page text is authoritative",
+    "comparisons": {
+      "scheme_name": {
+        "visible": "HDFC Large Cap Fund Direct Growth",
+        "embedded": "HDFC Large Cap Fund Direct Growth",
+        "agreement": "match"
+      },
+      "category": {
+        "visible": "Equity",
+        "embedded": "Equity",
+        "agreement": "match"
+      },
+      "sub_category": {
+        "visible": "Large Cap",
+        "embedded": "Large Cap",
+        "agreement": "match"
+      },
+      "plan_type": {
+        "visible": "Direct",
+        "embedded": "Direct",
+        "agreement": "match"
+      },
+      "option_type": {
+        "visible": "Growth",
+        "embedded": "Growth",
+        "agreement": "match"
+      },
+      "expense_ratio": {
+        "visible": "1.00%",
+        "embedded": "1.0",
+        "agreement": "match"
+      },
+      "exit_load": {
+        "visible": "Exit load of 1% if redeemed within 1 year",
+        "embedded": "Exit load of 1% if redeemed within 1 year",
+        "agreement": "match"
+      },
+      "benchmark": {
+        "visible": "NIFTY 100 Total Return Index",
+        "embedded": "NIFTY 100 Total Return Index",
+        "agreement": "match"
+      },
+      "min_sip": {
+        "visible": "₹100",
+        "embedded": 100,
+        "agreement": "match"
+      },
+      "aum": {
+        "visible": "₹37,466.30 Cr",
+        "embedded": 37466.3,
+        "agreement": "match"
+      },
+      "lock_in_years": {
+        "visible": null,
+        "embedded": null,
+        "agreement": "visible_missing"
+      }
+    },
+    "mismatches": [],
+    "notes": [
+      "Embedded JSON nfo_risk is 'Moderately High Riskometer' while the visible risk pill is 'Very High Risk'. The visible pill is kept; nfo_risk was not used as the risk fact."
+    ]
+  },
+  "notes": [
+    "The page shows the risk level as 'Very High Risk' in a pill but never prints the word 'Riskometer'. The pill text is recorded as the riskometer level; no level was inferred.",
+    "Embedded JSON nfo_risk is 'Moderately High Riskometer' while the visible risk pill is 'Very High Risk'. The visible pill is kept; nfo_risk was not used as the risk fact."
+  ],
+  "warnings": []
+}

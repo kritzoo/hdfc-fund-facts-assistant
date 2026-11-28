@@ -1,0 +1,123 @@
+HDFC Large Cap Fund Direct Growth
+==============================================================================
+Source ID: S2
+Source URL: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+Config scheme name: HDFC Large Cap Fund Direct Growth
+Page type: scheme
+Document title (visible): HDFC Large Cap Fund Direct Growth
+Scraped at (UTC): 2026-11-13T11:51:11Z
+Loaded at (UTC): 2026-11-28T08:02:58Z
+Raw file: data/raw/s2_hdfc_large_cap_direct_growth.html
+Raw SHA-256: 2ae0734224f5bfda5e5e0dd183a9a121c13d95259cb7b8b67f2d1f2650c8d306
+SHA-256 matches scrape manifest: yes
+Visible page text length: 7,660 characters
+
+==============================================================================
+KEY FACTS
+==============================================================================
+- scheme_name: HDFC Large Cap Fund Direct Growth (embedded JSON=match)  [method: Visible page <h1>]
+- plan_type: Direct (embedded JSON=match)  [method: Parsed from the visible page <h1> ('Direct')]
+- option_type: Growth (embedded JSON=match)  [method: Parsed from the visible page <h1> ('Growth')]
+- category: Equity (embedded JSON=match)  [method: Visible category pill in the page header]
+- sub_category: Large Cap (embedded JSON=match)  [method: Visible sub-category pill in the page header]
+- riskometer_level: Very High Risk  [method: Visible risk pill in the page header (page does not print the word 'Riskometer')]
+- lock_in: MISSING - No lock-in text is displayed on this page; only the ELSS page shows a lock-in pill.
+- nav_as_of: 12 Nov '26  [method: Visible fund-details label 'NAV: <date>']
+- nav_value: ₹1,274.09  [method: Visible fund-details value next to the NAV label]
+- aum: ₹37,466.30 Cr (embedded JSON=match)  [method: Visible fund-details label 'Fund size (AUM)']
+- expense_ratio: 1.00% (embedded JSON=match)  [method: Visible fund-details label 'Expense ratio']
+- rating: 4  [method: Visible fund-details label 'Rating']
+- min_sip: ₹100 (embedded JSON=match)  [method: Visible 'Minimum investments' block, 'Min. for SIP' row]
+- min_first_investment: ₹100  [method: Visible 'Minimum investments' block, 'Min. for 1st investment' row]
+- min_second_investment: ₹100  [method: Visible 'Minimum investments' block, 'Min. for 2nd investment' row]
+- exit_load: Exit load of 1% if redeemed within 1 year (embedded JSON=match)  [method: Visible 'Exit load' subsection]
+- stamp_duty: 0.005% (from July 1st, 2020)  [method: Visible 'Stamp duty on investment' subsection]
+- tax_implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.  [method: Visible 'Tax implication' subsection]
+- benchmark: NIFTY 100 Total Return Index (embedded JSON=match)  [method: Visible 'Fund benchmark' row]
+- investment_objective: The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies.  [method: Visible 'Investment Objective' block]
+
+==============================================================================
+SECTION 1: Scheme identity and classification
+==============================================================================
+Extraction method: Visible header <h1> and category/risk/lock-in pills
+Source: S2 | https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth | scraped 2026-11-13T11:51:11Z
+
+Scheme name: HDFC Large Cap Fund Direct Growth Plan: Direct Option: Growth Category: Equity Sub-category: Large Cap Riskometer level: Very High Risk
+
+==============================================================================
+SECTION 2: Key fund facts
+==============================================================================
+Extraction method: Visible fund-details strip (labels and adjacent values)
+Source: S2 | https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth | scraped 2026-11-13T11:51:11Z
+
+NAV as of: 12 Nov '26 NAV: ₹1,274.09 Fund size (AUM): ₹37,466.30 Cr Expense ratio: 1.00% Rating: 4
+
+==============================================================================
+SECTION 3: Minimum investment amounts
+==============================================================================
+Extraction method: Visible 'Minimum investments' block
+Source: S2 | https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth | scraped 2026-11-13T11:51:11Z
+
+Minimum for 1st investment: ₹100 Minimum for 2nd investment: ₹100 Minimum for SIP: ₹100
+
+==============================================================================
+SECTION 4: Exit load, stamp duty and tax
+==============================================================================
+Extraction method: Visible 'Exit load, stamp duty and tax' subsections
+Source: S2 | https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth | scraped 2026-11-13T11:51:11Z
+
+Exit load: Exit load of 1% if redeemed within 1 year Stamp duty on investment: 0.005% (from July 1st, 2020) Tax implication: If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.
+
+==============================================================================
+SECTION 5: Benchmark
+==============================================================================
+Extraction method: Visible 'Fund benchmark' row
+Source: S2 | https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth | scraped 2026-11-13T11:51:11Z
+
+Fund benchmark: NIFTY 100 Total Return Index
+
+==============================================================================
+SECTION 6: About the scheme and investment objective
+==============================================================================
+Extraction method: Visible 'About' and 'Investment Objective' accordion
+Source: S2 | https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth | scraped 2026-11-13T11:51:11Z
+
+HDFC Large Cap Fund Direct Growth is a Equity Mutual Fund Scheme launched by HDFC Mutual Fund. This scheme was made available to investors on 10 Dec 1999. Rahul Baijal is the Current Fund Manager of HDFC Large Cap Fund Direct Growth fund. The fund currently has an Asset Under Management(AUM) of ₹9,33,671 Cr and the Latest NAV as of 12 Nov 2026 is ₹1,274.09. The HDFC Large Cap Fund Direct Growth is rated Very High risk. Minimum SIP Investment is set to ₹100. Minimum Lumpsum Investment is ₹100. Exit load of 1% if redeemed within 1 year ; Investment Objective: The scheme seeks to provide long-term capital appreciation/income by investing predominantly in Large-Cap companies.
+
+==============================================================================
+MISSING FIELDS (recorded, not filled)
+==============================================================================
+- lock_in: No lock-in text is displayed on this page; only the ELSS page shows a lock-in pill.
+
+==============================================================================
+EXCLUDED CONTENT (not included in the curated text)
+==============================================================================
+- Return statistics strip: Performance/return figure; excluded from facts-only documents.
+- NAV return graph: Performance chart controls; no factual fund terms.
+- Return calculator: Hypothetical performance calculator; excluded by requirement 11.
+- Holdings: Portfolio holdings table; not part of the required fund-facts fields and too large to curate safely.
+- Returns and rankings: Return comparison and ranking content; excluded by requirement 11.
+- Compare similar funds: Cross-fund recommendations/comparison; excluded.
+- Fund management: Manager biographies and 'also manages' scheme lists; not part of the approved fact set.
+- Fund house: AMC-level contact block duplicated on S1; kept only on the AMC overview to avoid duplication.
+
+==============================================================================
+NOTES
+==============================================================================
+- The page shows the risk level as 'Very High Risk' in a pill but never prints the word 'Riskometer'. The pill text is recorded as the riskometer level; no level was inferred.
+- Embedded JSON nfo_risk is 'Moderately High Riskometer' while the visible risk pill is 'Very High Risk'. The visible pill is kept; nfo_risk was not used as the risk fact.
+
+==============================================================================
+EMBEDDED JSON CROSS-CHECK (verification only)
+==============================================================================
+- scheme_name: match (visible='HDFC Large Cap Fund Direct Growth', embedded='HDFC Large Cap Fund Direct Growth')
+- category: match (visible='Equity', embedded='Equity')
+- sub_category: match (visible='Large Cap', embedded='Large Cap')
+- plan_type: match (visible='Direct', embedded='Direct')
+- option_type: match (visible='Growth', embedded='Growth')
+- expense_ratio: match (visible='1.00%', embedded='1.0')
+- exit_load: match (visible='Exit load of 1% if redeemed within 1 year', embedded='Exit load of 1% if redeemed within 1 year')
+- benchmark: match (visible='NIFTY 100 Total Return Index', embedded='NIFTY 100 Total Return Index')
+- min_sip: match (visible='₹100', embedded=100)
+- aum: match (visible='₹37,466.30 Cr', embedded=37466.3)
+- lock_in_years: visible_missing (visible=None, embedded=None)
