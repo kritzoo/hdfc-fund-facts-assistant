@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Document status | Phases 1–8 implemented; deployment preparation added |
-| Version | 0.2 |
+| Document status | Phases 1–8 implemented; Phase 10B zero-cost deployment preparation added |
+| Version | 0.3 |
 | Date | 2026-11-28 |
 | Source of truth | `ProblemStatement.txt` |
-| Scope | Implemented local architecture plus the prepared GitHub/Vercel/Render/Chroma Cloud target. Nothing has been deployed. |
+| Scope | Implemented local architecture plus the prepared public GitHub/Vercel Hobby/Render Free target using a committed snapshot and ONNX Runtime. Nothing has been deployed. |
 
 This document describes the implemented system and the prepared hosting target.
 `PRD.md` defines **what** was built; this file defines **how** the pieces fit
@@ -644,26 +644,29 @@ against the provider's model list.
 - MiniLM cached locally; loaded lazily on the first real question.
 - `.env` supplies Groq credentials locally only.
 
-### 7.2 Hosted target
+### 7.2 Zero-cost hosted target
 
 ```mermaid
 flowchart LR
-    B[Browser on Vercel] -->|HTTPS POST /api/ask| API[FastAPI on Render]
-    API --> GR[Guardrails]
-    GR --> EM[MiniLM on Render]
-    EM --> DB[(Chroma Cloud hdfc_facts_v1)]
+    B[Browser on Vercel Hobby] -->|HTTPS POST /api/ask| API[FastAPI on Render Free]
+    API --> GR[Guardrails unchanged]
+    GR --> EM[ONNX MiniLM, 22 MB committed artifact]
+    EM --> DB[(Ephemeral local Chroma hdfc_facts_v1)]
+    SNAP[(Committed 27-record snapshot)] -->|startup restore| DB
     DB --> EV[Evidence]
-    EV --> G[Groq server-side only]
+    EV --> G[Groq Free, server-side only]
     G --> V[Validator + approved citation]
     V --> B
 ```
 
-- Frontend: Vercel static build of `frontend/` with `VITE_API_BASE_URL`.
-- Backend: Render Python web service using `api.main:app`.
-- Vector store: Chroma Cloud, populated by a one-time migration from the local
-  27 records with their existing 384-dimension vectors.
-- Secrets: Groq and Chroma credentials exist only as Render environment
-  variables. Vercel receives only the public API URL.
+- Frontend: Vercel Hobby static build of `frontend/` with `VITE_API_BASE_URL`.
+- Backend: Render Free Python web service using `api.main:app`, one worker.
+- Vector store: local ChromaDB inside the ephemeral Render filesystem, restored
+  from `data/snapshot/` at startup. No Chroma Cloud account is used.
+- Embeddings: `EMBEDDING_BACKEND=onnx` uses the quantized MiniLM artifact. The
+  original local `sentence-transformers` path remains unchanged and default.
+- Secrets: only Groq credentials exist as Render environment variables. Vercel
+  receives only the public API URL.
 
 ### 7.3 Why not run the API on Vercel
 
@@ -684,8 +687,12 @@ flowchart LR
   public demo instance.
 - Generic errors; raw questions and exception details are never logged or
   returned.
-- `src/migrate_chroma_cloud.py --dry-run` validates the 27 records without a
-  cloud connection. `--apply` is required for any write.
+- `src/chroma_snapshot.py verify` validates the 27 exported records and all five
+  source IDs without a database write.
+- `bootstrap_local_chroma()` restores only an absent/empty collection and
+  verifies an existing one before API readiness.
+- `src/verify_onnx.py` confirms the committed ONNX backend preserves retrieval
+  decisions and top-k chunk order on the existing approved questions.
 - `src/validate_deployment_config.py` checks settings locally, without network.
 
 Render build/start commands and exact environment variables are in

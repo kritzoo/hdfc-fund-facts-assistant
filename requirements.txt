@@ -35,3 +35,8 @@ python-dotenv>=1.0,<2.0
 fastapi>=0.110,<1.0
 uvicorn[standard]>=0.27,<1.0
 httpx>=0.26,<1.0
+
+# Phase 10B local-only export/verification helpers. These are NOT needed by the
+# Render runtime; use requirements-render.txt there (no PyTorch).
+onnx>=1.16,<2.0
+onnxruntime>=1.18,<2.0

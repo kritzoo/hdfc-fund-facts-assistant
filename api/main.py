@@ -52,6 +52,7 @@ for _path in (str(SRC_DIR), str(PROJECT_ROOT)):
         sys.path.insert(0, _path)
 
 import answer  # noqa: E402  (path is prepared above)
+import chroma_snapshot  # noqa: E402
 import retrieve  # noqa: E402
 
 # Vite's default development origins. No wildcard and no deployed origin until
@@ -122,6 +123,7 @@ app.add_middleware(
 # and readiness checks do not load it.
 _CONFIG: Dict[str, Any] | None = None
 _MODEL: Any = None
+_BOOTSTRAP_STATUS: str = "not_run"
 
 # Simple in-process sliding-window limiter for a single demo instance.
 _RATE_BUCKETS: Dict[str, Deque[float]] = defaultdict(deque)
@@ -167,6 +169,27 @@ def reset_rate_limits() -> None:
     """Test-only helper: clear the in-process request buckets."""
     with _RATE_LOCK:
         _RATE_BUCKETS.clear()
+
+
+@app.on_event("startup")
+def startup_bootstrap() -> None:
+    """Restore the 27-record snapshot only if no populated local collection exists.
+
+    This is a local-filesystem operation. In cloud mode it is skipped because
+    Chroma Cloud has its own migration path.
+    """
+    global _BOOTSTRAP_STATUS
+    try:
+        config = get_config()
+        disabled = os.environ.get("SNAPSHOT_BOOTSTRAP", "1").lower() in ("0", "false", "no")
+        if retrieve.get_chroma_mode() != "local" or disabled:
+            _BOOTSTRAP_STATUS = "skipped"
+            return
+        _BOOTSTRAP_STATUS = chroma_snapshot.bootstrap_local_chroma(config)
+    except Exception:
+        # The reason is available from /api/ready as a failed boolean; no
+        # exception detail is printed because it could contain a local path.
+        _BOOTSTRAP_STATUS = "failed"
 
 
 def _limited_response(status_code: int, message: str) -> JSONResponse:
@@ -297,8 +320,21 @@ def readiness() -> Dict[str, Any]:
     Every value is a boolean, count or fixed label. No secret, raw question or
     local path is returned.
     """
-    checks: Dict[str, bool] = {"cors_configuration": _CORS_ERROR is None}
-    details: Dict[str, Any] = {}
+    checks: Dict[str, bool] = {
+        "cors_configuration": _CORS_ERROR is None,
+        "snapshot_bootstrap": _BOOTSTRAP_STATUS in (
+            "existing_verified",
+            "restored_from_snapshot",
+            "skipped",
+        ),
+    }
+    details: Dict[str, Any] = {"bootstrap": _BOOTSTRAP_STATUS}
+    try:
+        backend = retrieve.embedding_backend()
+        details["embedding_backend"] = backend
+    except Exception:
+        backend = "unknown"
+        details["embedding_backend"] = "unknown"
     config: Optional[Dict[str, Any]] = None
 
     try:
@@ -322,7 +358,13 @@ def readiness() -> Dict[str, Any]:
             details["chroma_error"] = "unavailable"
 
     try:
-        import sentence_transformers  # noqa: F401  (availability check only)
+        if backend == "onnx":
+            import onnxruntime  # noqa: F401  (availability check only)
+            import tokenizers  # noqa: F401
+        elif backend == "sentence-transformers":
+            import sentence_transformers  # noqa: F401
+        else:
+            raise RuntimeError("unknown embedding backend")
         checks["embedding_dependency"] = True
     except Exception:
         checks["embedding_dependency"] = False

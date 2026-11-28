@@ -1,0 +1,27 @@
+# Minimal runtime dependencies for the zero-cost Render Free backend.
+#
+# This deliberately excludes torch / sentence-transformers: the committed ONNX
+# artifact and onnxruntime provide the same MiniLM behavior with a much smaller
+# dependency footprint. Do not use this file for the local development venv;
+# local still uses requirements.txt and the original sentence-transformers path.
+#
+# Render Free target: Python 3.11, ~512 MB RAM.
+
+numpy>=1.24,<2.0
+PyYAML>=6.0,<7.0
+python-dotenv>=1.0,<2.0
+
+# Local vector database restored from data/snapshot at startup.
+chromadb>=0.5,<2.0
+
+# Server-side Groq SDK. No key is ever placed in the browser bundle.
+groq>=0.9,<1.1
+
+# FastAPI service.
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+
+# Lightweight MiniLM runtime. No PyTorch, no optimum, no model download needed
+# because the derived ONNX model and tokenizer are committed under models/.
+onnxruntime>=1.18,<2.0
+tokenizers>=0.15,<1.0

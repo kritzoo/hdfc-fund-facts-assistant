@@ -198,7 +198,7 @@ class ApiTests(unittest.TestCase):
         self.assertIn("checks", body)
         self.assertIn("details", body)
         for key in ("config", "cors_configuration", "chroma_records",
-                    "embedding_dependency", "groq_credentials"):
+                    "embedding_dependency", "groq_credentials", "snapshot_bootstrap"):
             self.assertIsInstance(body["checks"][key], bool)
         self.assertNotIn("GROQ_API_KEY", response.text)
         self.assertNotIn("CHROMA_API_KEY", response.text)

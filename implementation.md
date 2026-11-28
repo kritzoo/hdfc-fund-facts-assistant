@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Document status | Phases 1–8 implemented; deployment preparation added |
-| Version | 0.2 |
+| Document status | Phases 1–8 implemented; Phase 10B zero-cost deployment preparation added |
+| Version | 0.3 |
 | Date | 2026-11-28 |
 | Source of truth | `ProblemStatement.txt` |
-| Current instruction | Review locally only. Do not deploy, commit, push or create cloud resources yet. |
+| Current instruction | Review locally only. Do not deploy, push or create cloud resources. |
 
 > **Read this first:** Phases 1–8 below were implemented and verified locally.
 > The original phase-by-phase guide is preserved for reproducibility. The
@@ -15,46 +15,61 @@
 
 ---
 
-## Deployment preparation (current, local only)
+## Zero-cost deployment preparation (current, local only)
 
-The following changes prepare the finished project for a private GitHub repo,
-Vercel frontend, Render API and Chroma Cloud. They do **not** deploy anything:
+The following changes prepare the finished project for the existing public
+GitHub repo, Vercel Hobby frontend and Render Free API. They do **not** deploy
+anything and do not use billable Chroma Cloud:
 
-- `src/retrieve.py` now selects the Chroma client from `CHROMA_MODE`.
-  `local` is the default and keeps the existing `PersistentClient`. `cloud`
-  uses `chromadb.CloudClient` with `CHROMA_API_KEY`, `CHROMA_TENANT` and
-  `CHROMA_DATABASE`. Retrieval still opens only the existing
-  `hdfc_facts_v1` collection.
-- `src/migrate_chroma_cloud.py` reads the 27 local records with their
-  precomputed embeddings, text, IDs and metadata. `--dry-run` is the default
-  and makes no cloud connection. `--apply` is required for any write. It checks
-  exact IDs, text, metadata, 384-dimension vectors and model identity, and
-  refuses to overwrite a different non-empty destination.
-- `api/main.py` reads CORS origins from `CORS_ALLOWED_ORIGINS`, adds
-  `/api/ready`, caps request bodies, applies a small per-IP rate limit, and
-  returns only generic errors. It never logs or echoes a raw question.
-- `src/answer.py` reads Groq credentials from the host environment first, so
-  Render does not need a local `.env` file. A bounded Groq request timeout is
-  included. No guardrail or citation rule changed.
+- `src/chroma_snapshot.py` exports the 27 local records to two small text files:
+  a JSON manifest and JSONL records with exact IDs, text, metadata and existing
+  384-dimension float32 vectors. Nothing is re-embedded or fabricated.
+- The same module provides `load_snapshot()` and `bootstrap_local_chroma()`.
+  Startup verifies an existing populated collection, or restores an absent/empty
+  one. A different/non-empty collection is never overwritten.
+- `api/main.py` runs that bootstrap before serving requests and reports
+  `bootstrap` plus `snapshot_bootstrap` on `/api/ready`. CORS still comes only
+  from `CORS_ALLOWED_ORIGINS`; request bodies, rate limits and generic errors are
+  unchanged.
+- `src/retrieve.py` keeps local Chroma as the default and adds an opt-in
+  `EMBEDDING_BACKEND=onnx` path for Render Free. The original
+  `sentence-transformers` path remains the local default.
+- `src/onnx_embedder.py` reproduces MiniLM tokenization, 256-token truncation,
+  attention-mask mean pooling, L2 normalization and 384 dimensions.
+- `models/all-minilm-l6-v2-onnx/` contains the quantized ONNX artifact,
+  tokenizer and checksum manifest, exported locally by `src/export_onnx.py`.
+- `requirements-render.txt` excludes PyTorch and provides the minimal runtime
+  dependencies for a single-worker Render Free service.
+- `src/answer.py` and all guardrails are unchanged: PII, advice, ambiguity,
+  citation and source validation still happen server-side.
 - `frontend/src/App.jsx` uses `VITE_API_BASE_URL` with a localhost fallback. No
   secret is exposed to the browser.
-- `.gitignore`, `frontend/.gitignore` and `.env.example` were tightened.
+- `.gitignore`, `frontend/.gitignore` and `.env.example` were tightened; only
+  the small derived ONNX files are exempted from the model-binary ignore rules.
 
-Safe local checks for this preparation phase:
+Safe local checks for this preparation phase (all use the temporary restored DB):
 
 ```bash
 source .venv/bin/activate
-python -m unittest api.test_api -v
-python src/verify_retrieval.py
-python src/verify_answers.py
-python src/validate_deployment_config.py
-python src/migrate_chroma_cloud.py --dry-run
+python src/chroma_snapshot.py verify
+CHROMA_PERSIST_DIR=data/test_chroma_restore \
+  python src/chroma_snapshot.py bootstrap-check
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_onnx.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python -m unittest api.test_api -v
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_retrieval.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_answers.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/validate_deployment_config.py
 npm --prefix frontend run build
 ```
 
-`src/validate_deployment_config.py` and the migration dry run do not connect to
-Groq or Chroma Cloud. Live Groq calls, cloud writes, commits, pushes and remote
-creation remain out of scope until separately approved.
+`src/validate_deployment_config.py` makes no cloud connection and loads no
+model. Live Groq calls, cloud writes, commits, pushes and remote creation remain
+out of scope until separately approved.
 
 ---
 

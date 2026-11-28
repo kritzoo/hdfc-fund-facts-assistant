@@ -1,37 +1,51 @@
 # Deployment Checklist — HDFC Fund Facts Assistant
 
-**Status: preparation only.** Nothing here has been deployed, committed,
-pushed, or sent to a cloud account. Do not run the Chroma migration or a live
-Groq call until you explicitly decide to.
+**Status: zero-cost preparation only.** Nothing here has been deployed,
+published, pushed or sent to a cloud account. No Chroma Cloud account, paid
+plan, rescrape or live Groq call was created for this phase.
+
+The public GitHub repository is
+`https://github.com/kritzoo/hdfc-fund-facts-assistant`.
 
 ---
 
 ## 1. What is ready now
 
-- The existing 27 local Chroma records are untouched.
-- Retrieval defaults to local `PersistentClient`; cloud is opt-in.
-- A separate migration script copies precomputed vectors without re-embedding.
-- FastAPI has configurable CORS, health/readiness, body-size and rate limits.
-- Groq credentials are read from host environment first; no `.env` file is
-  required on Render.
-- The React frontend uses `VITE_API_BASE_URL` with a localhost fallback.
-- All Groq/Chroma secrets remain server-side.
+- The existing 27 local Chroma records are preserved: all IDs, text, metadata
+  and vectors compared exactly. Note that one early read-only-style inspection
+  caused Chroma itself to rewrite two internal binary files
+  (`chroma.sqlite3` and `data_level0.bin`). No records were deleted, reset or
+  changed, and those files are Git-ignored, so their exact original bytes cannot
+  be restored from Git. All later validation used the temporary restored DB.
+- `data/snapshot/` contains a small, inspectable, version-controlled snapshot:
+  exact IDs, retrieval text, metadata and the existing 384-dimension vectors.
+- API startup verifies the local collection, or restores the snapshot only if
+  the collection is missing/empty. It never silently overwrites a populated
+  collection.
+- `requirements-render.txt` excludes PyTorch and `sentence-transformers`.
+- `models/all-minilm-l6-v2-onnx/` contains a committed 22 MB quantized ONNX
+  MiniLM artifact plus its tokenizer. No paid model host is required.
+- `EMBEDDING_BACKEND=onnx` is opt-in. The original local
+  `sentence-transformers` path remains the default.
+- FastAPI has configurable CORS for the exact Vercel origin, health/readiness,
+  body-size and rate limits. All PII, no-advice, citation and source-validation
+  guardrails are unchanged.
+- Groq credentials are read server-side from environment variables; no `.env`
+  file is required on Render and no `VITE_` secret is used.
 
 ---
 
-## 2. GitHub precautions (before the first commit)
+## 2. GitHub precautions
 
-Run these from the project root on your Mac:
+Run from the project root on your Mac:
 
 ```bash
 cd /Users/lakshyanidhi/hdfc-fund-facts-assistant
-git status --short
-git check-ignore -v .env .venv data/chroma data/raw frontend/node_modules frontend/dist .DS_Store
+git status --short --untracked-files=all
+git check-ignore -v .env .venv data/chroma data/raw \
+  data/embeddings/vectors.npy frontend/node_modules frontend/dist .DS_Store
 git log --all --oneline -- .env
 ```
-
-Current audit result: there is **no Git history and no remote**, so `.env` was
-never tracked. Keep it that way.
 
 Never commit:
 
@@ -40,187 +54,216 @@ Never commit:
 | `.env`, `frontend/.env*` | Real credentials |
 | `.venv/`, `__pycache__/`, `*.py[cod]`, `.pytest_cache/` | Local Python state |
 | `node_modules/`, `frontend/dist/`, `.vite/` | Generated frontend files |
-| `data/chroma/`, `*.sqlite3`, `*.bin` | Local vector database |
+| `data/chroma/`, `data/test_chroma_restore/`, `*.sqlite3` | Local vector database |
 | `data/raw/` | Large scraped HTML and robots snapshot |
-| `data/embeddings/vectors.npy`, `*.npy`, model binaries | Generated vectors/model files |
+| `data/embeddings/vectors.npy`, `*.npy` | Generated original vectors |
+| `models/all-minilm-l6-v2-onnx/model.onnx` | 87 MB unquantized export |
 | `*.log`, `*.tmp`, `*.bak`, `*.swp`, `.DS_Store` | Temporary/local files |
-| `design/stitch-original/*.zip` | Generated design archive; readable design files are kept |
 | Any file with personal data | Privacy |
 
-Safe to commit: source code, docs, `config.yaml`, `.env.example` with blank
-values, small manifests/JSONL ID maps, `frontend/package-lock.json`, and the
-readable Stitch design files.
+Safe to commit for this phase:
 
-Recommended private-repo rule: review `git status --short` and
-`git diff --cached` before every commit. Do not use `git add .` until you are
-comfortable reading the list.
+- source code and docs;
+- `config.yaml` and the five small manifests;
+- `.env.example` with only blank credentials;
+- `data/snapshot/chroma_v1_manifest.json`;
+- `data/snapshot/chroma_v1_records.jsonl`;
+- `requirements-render.txt`;
+- `models/all-minilm-l6-v2-onnx/config.json`;
+- `models/all-minilm-l6-v2-onnx/tokenizer.json`;
+- `models/all-minilm-l6-v2-onnx/model_quantized.onnx`.
+
+Review `git status` and `git diff --cached` before any commit. Do not use
+`git add .` unless you have read the full list.
 
 ---
 
-## 3. Environment variables
+## 3. Snapshot inspection and restore check
 
-### Render (server-side; never in Vercel)
+```bash
+source .venv/bin/activate
+python src/chroma_snapshot.py verify
+head -n 1 data/snapshot/chroma_v1_records.jsonl
+```
+
+Expected snapshot identity:
+
+- collection: `hdfc_facts_v1`
+- count: 27
+- dimension: 384
+- model: `sentence-transformers/all-MiniLM-L6-v2`
+- sources: `S1=3`, `S2=6`, `S3=6`, `S4=6`, `S5=6`
+- `records_sha256`:
+  `sha256:0bbf87bf8b40df25e5aefdb272a1ed93471987d174978b187b11790410a4bafe`
+
+Test restore in a temporary directory only:
+
+```bash
+CHROMA_PERSIST_DIR=data/test_chroma_restore \
+  python src/chroma_snapshot.py bootstrap-check
+```
+
+Run it twice:
+
+- first run: `restored_from_snapshot`
+- second run: `existing_verified`
+
+Do not remove or reset `data/chroma/`. Do not point this command at the
+original database directory.
+
+---
+
+## 4. Render Free feasibility
+
+Measured local peak RSS for one question:
+
+| Path | Peak RSS |
+|---|---:|
+| FastAPI import only | ~52 MB |
+| Chroma open, 27 records | ~94 MB |
+| Original `sentence-transformers` + MiniLM load and encode | ~452 MB |
+| ONNX backend load and encode | ~188 MB |
+
+Assessment:
+
+- The original PyTorch path is **too risky for Render Free ~512 MB**, especially
+  with uvicorn, HTTP libraries and concurrent requests.
+- The ONNX path is **plausible on Render Free** for a single-worker, low-traffic
+  assignment demo. It avoids PyTorch entirely and needs no model download.
+- This is still a free shared instance: cold starts, CPU contention and an
+  unexpected memory spike can affect it. Use `--workers 1`.
+- If the host OOMs or the free tier is unsuitable, use the assignment's
+  three-minute demo-video fallback rather than buying a larger plan.
+
+---
+
+## 5. Render environment variables
+
+Use a **Web Service**, not a static site.
 
 | Variable | Purpose | Required |
 |---|---|---|
 | `GROQ_API_KEY` | Groq secret | Yes, for answers |
 | `GROQ_MODEL` | Exact Groq model ID | Yes, for answers |
-| `CHROMA_MODE` | `local` or `cloud`; default `local` | No locally; `cloud` in target |
-| `CHROMA_API_KEY` | Chroma Cloud secret | Only in cloud mode |
-| `CHROMA_TENANT` | Chroma Cloud tenant | Only in cloud mode |
-| `CHROMA_DATABASE` | Chroma Cloud database | Only in cloud mode |
-| `CORS_ALLOWED_ORIGINS` | Comma-separated HTTPS frontend origins | Yes in production |
+| `EMBEDDING_BACKEND` | Set to `onnx` for the lightweight backend | Yes on Render Free |
+| `CHROMA_MODE` | Keep `local`; cloud is billable | Yes, set `local` |
+| `CHROMA_PERSIST_DIR` | Writable ephemeral path, e.g. `/tmp/chroma_hdfc` | Yes on Render |
+| `SNAPSHOT_BOOTSTRAP` | Keep `1` so startup verification/restore runs | Yes |
+| `CORS_ALLOWED_ORIGINS` | Exact Vercel origin, e.g. `https://your-app.vercel.app` | Yes in production |
 | `MAX_REQUEST_BYTES` | Body limit; default 8192 | No |
 | `RATE_LIMIT_REQUESTS_PER_MINUTE` | Per-IP per-process limit; default 60 | No |
 | `GROQ_TIMEOUT_SECONDS` | Per-request timeout; default 30 | No |
 
-Do not put any of these in `VITE_` variables.
+Do **not** set `CHROMA_API_KEY`, `CHROMA_TENANT` or `CHROMA_DATABASE`. Those are
+only for the billable Chroma Cloud path and are not used here.
 
-### Vercel (public browser configuration only)
-
-| Variable | Purpose |
-|---|---|
-| `VITE_API_BASE_URL` | HTTPS Render API URL, e.g. `https://your-api.onrender.com` |
-
-`VITE_` values are visible to visitors. This one is a URL, not a secret.
-
----
-
-## 4. Chroma Cloud migration steps
-
-1. Keep the local collection in `data/chroma/` untouched.
-2. Create the Chroma Cloud database/tenant in your own account when ready.
-3. Set `CHROMA_API_KEY`, `CHROMA_TENANT`, `CHROMA_DATABASE` on your Mac for the
-   migration command (or export them in a temporary shell session).
-4. Run the safe dry run first:
-
-   ```bash
-   source .venv/bin/activate
-   python src/migrate_chroma_cloud.py --dry-run
-   ```
-
-   Expected: 27 exact IDs, shape `(27, 384)`, approved model and sources, and
-   `RESULT: READY`. No cloud client is created.
-
-5. Only if the dry run passes, run the write:
-
-   ```bash
-   CHROMA_MODE=cloud \
-   CHROMA_API_KEY=... \
-   CHROMA_TENANT=... \
-   CHROMA_DATABASE=... \
-   python src/migrate_chroma_cloud.py --apply
-   ```
-
-   The script refuses to overwrite a different non-empty destination and never
-   deletes/resets a collection.
-
-6. Set `CHROMA_MODE=cloud` and the three `CHROMA_*` variables on Render.
-7. Restart Render and call `GET /api/ready`. It should be `ready`.
-
-No migration has been run. No cloud account was contacted.
-
----
-
-## 5. Render API settings
-
-Use a **Web Service**, not a static site.
+### Render service settings
 
 - **Language:** Python
-- **Python version:** 3.11 recommended
-- **Root directory:** repository root (where `api/` and `requirements.txt` live)
+- **Python version:** 3.11
+- **Root directory:** repository root (`api/` and requirements files live here)
 - **Build command:**
 
   ```bash
-  python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+  python -m pip install --upgrade pip && python -m pip install -r requirements-render.txt
   ```
 
 - **Start command:**
 
   ```bash
-  uvicorn api.main:app --host 0.0.0.0 --port $PORT
+  uvicorn api.main:app --host 0.0.0.0 --port $PORT --workers 1
   ```
 
 - **Health check path:** `/api/health`
-- **Readiness check:** `/api/ready` (manual or platform probe after startup)
-
-### Memory and dependency notes
-
-- `sentence-transformers` installs PyTorch, which is large. A small/free
-  instance may be slow to build or run out of memory.
-- Prefer at least **1 GB RAM** for the demo; 512 MB is likely tight.
-- The first real request may download MiniLM from Hugging Face. If your plan
-  allows it, add a one-time build-time model download:
-  `python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"`.
-  That uses build network time but reduces first-request delay.
-- No `.env` file is deployed. Credentials come from Render environment
-  variables. `config.yaml` and the small manifests must be committed.
-- Rate limiting is in-process: it resets on restart and is per instance. If you
-  scale to multiple instances, add platform-level/CDN rate limiting.
+- **Readiness check:** `/api/ready` (should report `snapshot_bootstrap: true`
+  and `embedding_backend: "onnx"`)
+- **Persistent disk:** none. The snapshot is recreated on each fresh instance.
 
 ---
 
-## 6. Vercel frontend settings
+## 6. Vercel Hobby settings
 
 - **Framework:** Vite / React
 - **Root directory:** `frontend`
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
 - **Environment variable:** `VITE_API_BASE_URL=https://your-api.onrender.com`
-- Use HTTPS for the production API URL.
-- Add the exact Vercel origin to Render's `CORS_ALLOWED_ORIGINS`, for example
-  `https://your-app.vercel.app`. No wildcard.
-- Do not add Groq, Chroma or any other secret to Vercel.
 
-The Stitch-inspired CSS/design in `design/stitch-original/` is preserved; no
-demo data, Tailwind CDN or fabricated facts were added.
+Use the exact Vercel deployment origin in Render CORS, for example:
+
+```text
+CORS_ALLOWED_ORIGINS=https://your-app.vercel.app
+```
+
+If you also use a custom domain, include both exact origins separated by a
+comma. Never use `*` and never put Groq or Chroma values in Vercel.
 
 ---
 
 ## 7. Local validation before any deployment
 
+Run these from the project root on your Mac. They use the temporary restored DB
+and mocked Groq calls only:
+
 ```bash
 cd /Users/lakshyanidhi/hdfc-fund-facts-assistant
 source .venv/bin/activate
 
-python -m unittest api.test_api -v
-python src/verify_retrieval.py
-python src/verify_answers.py
-python src/validate_deployment_config.py
-python src/migrate_chroma_cloud.py --dry-run
+python src/chroma_snapshot.py verify
+CHROMA_PERSIST_DIR=data/test_chroma_restore \
+  python src/chroma_snapshot.py bootstrap-check
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_onnx.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python -m unittest api.test_api -v
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_retrieval.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_answers.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/validate_deployment_config.py
 npm --prefix frontend run build
-git status --short
-git check-ignore -v .env .venv data/chroma data/raw frontend/node_modules frontend/dist
+
+git status --short --untracked-files=all
+git check-ignore -v .env .venv data/chroma data/raw \
+  frontend/node_modules frontend/dist
 ```
 
-Do not run `python src/answer.py --question ...` unless you explicitly approve
-a live Groq call.
+Do not run `python src/answer.py --question ...` unless you explicitly approve a
+live Groq API call.
 
 ---
 
 ## 8. Costs and limitations
 
-- **Groq:** charged per token; refusals and guardrail blocks make no call.
-- **Chroma Cloud:** plan-dependent storage/request charges.
-- **Render:** monthly compute; larger RAM costs more. Free instances sleep.
-- **Vercel:** static frontend is usually free for a personal demo.
-- Only five approved Groww pages are covered. No new URLs were invented.
-- Facts can go stale; the displayed timestamp is the saved source time.
-- No live Groq answer has been verified in this deployment-prep phase.
-- `sources.csv` is missing; `config.yaml` is the five-source inventory.
-- `docs/sample_qa.md` is missing; offline verifiers contain mocked cases only.
-- Disclaimer is present in backend, API and UI.
+- **GitHub public repo, Vercel Hobby, Render Free, Groq Free:** no paid hosting
+  or billable vector database is required for this prototype.
+- **Groq Free:** still has rate limits. Refusals and guardrail blocks make no
+  Groq call.
+- **Render Free:** sleeps when idle; first request after sleep is slow. Memory is
+  shared and not guaranteed.
+- **Ephemeral Chroma:** any restart rebuilds the 27 records from the snapshot.
+  No user questions or generated answers are persisted.
+- **Facts can go stale:** the UI shows the saved source timestamp.
+- **Scope:** only the original five approved Groww URLs. No new URLs were added.
+- **Offline verification only:** no live Groq answer was tested in this phase.
+- `sources.csv` and `docs/sample_qa.md` are absent; `config.yaml` and offline
+  verifiers remain the source inventory and examples.
 
 ---
 
-## 9. Blockers before real deployment
+## 9. Reasons to use the three-minute demo-video fallback
 
-1. Create the private GitHub repo and decide the exact commit set.
-2. Create Chroma Cloud credentials and run the migration with `--apply`.
-3. Put Groq and Chroma credentials on Render; never in Vercel.
-4. Deploy the API and confirm `/api/ready` says `ready`.
-5. Deploy the frontend with `VITE_API_BASE_URL` set to the HTTPS API URL.
-6. Add the Vercel origin to `CORS_ALLOWED_ORIGINS` and restart Render.
-7. Decide whether to accept cold starts/model download on your Render plan.
+Use the assignment's video fallback instead of live hosting if any of these
+matter more than a public URL:
 
-No deployment, remote resource creation, commit or push has been performed.
+1. You need a guaranteed three-minute demonstration with no cold-start wait.
+2. Render Free sleeps or returns OOM/503 errors during the demo window.
+3. Groq Free rate limits or network latency make live answers unreliable.
+4. The evaluator needs deterministic answers; a recorded video avoids model
+   variability.
+5. You do not want a public endpoint receiving unknown traffic.
+6. You want to avoid any risk of accidental paid upgrades.
+
+The local app remains the primary working prototype; the video can show the same
+real UI, guardrails and evidence panel without depending on free-tier hosting.

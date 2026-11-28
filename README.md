@@ -7,9 +7,10 @@ the saved source timestamp, and a facts-only disclaimer.
 This project is an independent educational tool. It is **not** affiliated with
 Groww or HDFC AMC. It does not give investment advice.
 
-Phases 1–8 are complete and working locally. This branch also contains
-**deployment preparation only** — nothing has been deployed, published,
-committed, pushed or sent to a cloud account.
+Phases 1–8 are complete and working locally. Phase 10B adds **zero-cost
+deployment preparation**: a portable 27-record Chroma snapshot, startup restore,
+and an opt-in ONNX backend for Render Free. Nothing has been deployed, published,
+pushed or sent to a cloud account by this preparation work.
 
 ---
 
@@ -102,18 +103,23 @@ The first real question loads the MiniLM model once; later questions reuse it.
 `PersistentClient` at `data/chroma` and collection `hdfc_facts_v1`. Retrieval
 only opens an existing collection; it never creates an empty one.
 
-### Cloud explicitly
+### Zero-cost hosted mode (the assignment target)
 
-Set all of these on the API host to switch to Chroma Cloud:
+Keep `CHROMA_MODE=local`. The backend restores the committed 27-record snapshot
+from `data/snapshot/` into its own ephemeral directory at startup. It verifies
+the existing collection if one is already present and never overwrites a
+populated collection. The original `data/chroma/` stays on your Mac only.
 
-- `CHROMA_MODE=cloud`
-- `CHROMA_API_KEY`
-- `CHROMA_TENANT`
-- `CHROMA_DATABASE`
+On Render Free set:
 
-The collection name stays `hdfc_facts_v1`. Before switching traffic, run the
-migration script below. It copies the existing 27 records with their saved
-vectors and does not re-embed anything.
+- `EMBEDDING_BACKEND=onnx` — uses the committed 22 MB quantized MiniLM artifact
+  instead of PyTorch / `sentence-transformers`.
+- `CHROMA_PERSIST_DIR=/tmp/chroma_hdfc` — a writable ephemeral directory.
+- `CORS_ALLOWED_ORIGINS=https://your-app.vercel.app` — your exact Vercel origin.
+- `GROQ_API_KEY` and `GROQ_MODEL` — server-side only.
+
+Chroma Cloud remains in the code as an explicit legacy option because it is
+billable. It is **not used** in this zero-cost setup.
 
 ### Other API settings
 
@@ -135,29 +141,42 @@ Only one frontend environment variable is used:
 
 ---
 
-## Chroma Cloud migration (not run yet)
+## Portable snapshot and startup restore
 
-Safe dry run; reads local files only and writes nothing:
+The committed snapshot is small and inspectable:
+
+- `data/snapshot/chroma_v1_manifest.json` — identity, count, sources, checksums.
+- `data/snapshot/chroma_v1_records.jsonl` — 27 JSON lines with the exact IDs,
+  retrieval text, metadata and base64 float32 vectors. No raw HTML, questions,
+  secrets or personal data.
+
+Inspect and verify it before any commit:
 
 ```bash
 source .venv/bin/activate
-python src/migrate_chroma_cloud.py --dry-run
-python src/validate_deployment_config.py
+python src/chroma_snapshot.py verify
+head -n 1 data/snapshot/chroma_v1_records.jsonl
 ```
 
-Only when you are ready to write to your own Chroma Cloud account:
+Test an empty-database restore without touching the original DB:
 
 ```bash
-CHROMA_MODE=cloud \
-CHROMA_API_KEY=... \
-CHROMA_TENANT=... \
-CHROMA_DATABASE=... \
-python src/migrate_chroma_cloud.py --apply
+CHROMA_PERSIST_DIR=data/test_chroma_restore \
+  python src/chroma_snapshot.py bootstrap-check
 ```
 
-The script verifies 27 exact IDs, text, metadata, 384-dimension vectors and
-model identity. It refuses to overwrite a different non-empty destination.
-It never deletes or resets a collection.
+Run that command twice. The first result should be `restored_from_snapshot`; the
+second should be `existing_verified`. A populated collection is never replaced.
+
+The ONNX artifact was exported locally from cached MiniLM weights:
+
+```bash
+python src/export_onnx.py       # one-time local helper; needs the full venv
+python src/verify_onnx.py       # compares embeddings and ranked retrieval
+```
+
+`src/verify_onnx.py` uses `data/test_chroma_restore` by default and never calls
+Groq or reads the original `data/chroma/`.
 
 ---
 
@@ -167,16 +186,22 @@ It never deletes or resets a collection.
 cd /Users/lakshyanidhi/hdfc-fund-facts-assistant
 source .venv/bin/activate
 
-python -m unittest api.test_api -v
-python src/verify_retrieval.py
-python src/verify_answers.py
-python src/validate_deployment_config.py
-python src/migrate_chroma_cloud.py --dry-run
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python -m unittest api.test_api -v
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_retrieval.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/verify_answers.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore EMBEDDING_BACKEND=onnx \
+  python src/validate_deployment_config.py
+CHROMA_PERSIST_DIR=data/test_chroma_restore python src/verify_onnx.py
+python src/chroma_snapshot.py verify
 npm --prefix frontend run build
 ```
 
-These tests mock Groq and read the local Chroma records without changing them.
-Do not run a live Groq question unless you explicitly want to spend an API call:
+These tests mock Groq and use the temporary restored Chroma directory, so the
+original local records are not opened. Do not run a live Groq question unless you
+explicitly want to spend an API call:
 
 ```bash
 python src/answer.py --question "What is the lock-in period for HDFC ELSS?"
@@ -189,18 +214,19 @@ python src/answer.py --question "What is the lock-in period for HDFC ELSS?"
 See `DEPLOYMENT_CHECKLIST.md` for exact Render and Vercel settings, environment
 variable names, GitHub precautions, costs and known blockers.
 
-Target architecture:
+Target architecture (zero cost):
 
-- **Private GitHub repo** for source code and small auditable manifests.
-- **Vercel** for the React + Vite frontend.
-- **Render** for FastAPI (`api.main:app`) and all secrets.
-- **Chroma Cloud** for the 27 copied records.
-- **Groq** called only from the Python backend.
+- **Public GitHub repo** `kritzoo/hdfc-fund-facts-assistant` for source, docs,
+  small manifests, the 27-record snapshot and the 22 MB ONNX artifact.
+- **Vercel Hobby** for the React + Vite frontend.
+- **Render Free** for FastAPI (`api.main:app`) and all secrets.
+- **Local ChromaDB inside Render** restored from the committed snapshot at
+  startup. No Chroma Cloud account and no billable database.
+- **Groq Free** called only from the Python backend.
 
-Files such as `.env`, `.venv/`, `data/chroma/`, raw HTML, model binaries,
-`node_modules/`, `dist/`, logs and `.DS_Store` are ignored or must never be
-committed. `.env` has never been tracked: this repository currently has no Git
-history and no remote.
+Files such as `.env`, `.venv/`, `data/chroma/`, raw HTML, `vectors.npy`, the
+unquantized ONNX model, `node_modules/`, `dist/`, logs and `.DS_Store` are
+ignored or must never be committed. `.env` has never been tracked.
 
 ### Known missing items
 
@@ -229,8 +255,10 @@ The API allows only explicit origins, never `*`. Add the exact Vercel origin to
 Read the `checks` object. It only contains booleans; fix the named item.
 
 **First question is slow.**
-MiniLM is loaded once on the first real retrieval. On a small host this may
-also include a one-time model download.
+The embedding model is loaded once on the first real retrieval. Locally this is
+the original sentence-transformers model from the Hugging Face cache. On Render,
+`EMBEDDING_BACKEND=onnx` loads the committed artifact; there is no model download
+and no PyTorch import.
 
 **Answer is a refusal.**
 Expected for advice, performance predictions, personal identifiers, prompt
@@ -245,18 +273,24 @@ switches models and never prints the key.
 ## Project layout
 
 ```text
-api/main.py                  FastAPI endpoints, CORS, limits, readiness
+api/main.py                  FastAPI endpoints, CORS, limits, snapshot startup, readiness
 api/test_api.py              Offline API + UI wiring tests
-src/retrieve.py              Retrieval + local/cloud Chroma client selection
-src/migrate_chroma_cloud.py  Separate 27-record migration with --dry-run
+src/retrieve.py              Retrieval; local/cloud selection; opt-in ONNX backend
+src/chroma_snapshot.py       Export, verify and bootstrap the 27 records
+src/onnx_embedder.py         Lightweight MiniLM encode (same pooling/normalization)
+src/export_onnx.py           One-time local ONNX export helper
+src/verify_onnx.py           Embedding + ranked-retrieval consistency check
 src/validate_deployment_config.py  Safe config check, no network
 src/answer.py                Answer pipeline (env-first credentials)
 src/guardrails.py            Safety gate (unchanged)
 frontend/                    React + Vite UI with VITE_API_BASE_URL
 design/stitch-original/      Original Stitch design (preserved)
 config.yaml                  Five approved sources and retrieval settings
-DEPLOYMENT_CHECKLIST.md      Hosting checklist and blockers
-data/chroma/                 Existing local ChromaDB (never committed)
+requirements-render.txt      Minimal Render Free runtime (no PyTorch)
+data/snapshot/               Committed portable 27-record snapshot
+models/all-minilm-l6-v2-onnx/ Committed quantized ONNX artifact + tokenizer
+DEPLOYMENT_CHECKLIST.md      Zero-cost hosting checklist and limits
+data/chroma/                 Original local ChromaDB (never committed)
 ```
 
 No files were deployed, published or pushed.

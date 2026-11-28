@@ -12,11 +12,12 @@ Run from the project root:
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +26,7 @@ for _path in (str(SRC_DIR), str(PROJECT_ROOT)):
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
+import chroma_snapshot  # noqa: E402
 import retrieve  # noqa: E402  (path is prepared above)
 
 SECRET_LITERALS = (
@@ -65,21 +67,25 @@ class Report:
         return ok
 
 
-def env_present(name: str) -> bool:
-    return bool(retrieve.clean_ws(os.environ.get(name)))
-
-
 def check_required_files(report: Report) -> None:
     required = [
         "config.yaml",
         ".env.example",
         ".gitignore",
         "requirements.txt",
+        "requirements-render.txt",
         "api/main.py",
         "frontend/src/App.jsx",
         "frontend/vite.config.js",
         "data/embeddings/embedding_manifest.json",
         "data/chroma_index_manifest.json",
+        "data/snapshot/chroma_v1_manifest.json",
+        "data/snapshot/chroma_v1_records.jsonl",
+        "src/chroma_snapshot.py",
+        "src/onnx_embedder.py",
+        "models/all-minilm-l6-v2-onnx/config.json",
+        "models/all-minilm-l6-v2-onnx/model_quantized.onnx",
+        "models/all-minilm-l6-v2-onnx/tokenizer.json",
         "DEPLOYMENT_CHECKLIST.md",
     ]
     missing = [name for name in required if not (PROJECT_ROOT / name).exists()]
@@ -179,29 +185,56 @@ def check_chroma(report: Report) -> None:
     report.ok("config", "five approved sources and validated retrieval settings load")
 
     mode = retrieve.get_chroma_mode()
-    report.ok("chroma mode", "{} (local is the default; cloud is explicit)".format(mode))
+    if mode != "local":
+        report.fail("chroma mode", "CHROMA_MODE=cloud is billable; zero-cost target requires local")
+        return
+    report.ok("chroma mode", "local snapshot restore (Chroma Cloud is not used)")
     report.ok("collection", config["retrieval"]["collection_name"])
 
+    summary = retrieve.chroma_connection_summary(config)
+    if summary["persist_directory_exists"]:
+        report.ok("local store", "persist directory exists; records were not opened or changed")
+    else:
+        report.fail("local store", "persist directory is missing")
+
+
+def check_snapshot(report: Report) -> None:
+    config = retrieve.load_config()
     try:
-        summary = retrieve.chroma_connection_summary(config)
-    except retrieve.RetrievalError:
-        summary = None
-        missing = [key for key in retrieve.CHROMA_CREDENTIAL_KEYS if not env_present(key)]
-        if missing:
-            report.fail("cloud credentials", "missing: {} (values not read)".format(", ".join(missing)))
-        else:
-            report.fail("cloud configuration", "invalid CHROMA_MODE or placeholder credentials")
+        manifest, records = chroma_snapshot.load_snapshot(config)
+    except Exception:
+        report.fail("snapshot", "the committed 27-record snapshot did not validate")
         return
+    report.ok(
+        "snapshot",
+        "{} records, all five source IDs, checksum {}".format(
+            len(records), manifest["records_sha256"]
+        ),
+    )
 
-    if mode == "local":
-        exists = summary["persist_directory_exists"]
-        if exists:
-            report.ok("local store", "persist directory exists; records were not opened or changed")
-        else:
-            report.fail("local store", "persist directory is missing")
+
+def check_embedding_backend(report: Report) -> None:
+    backend = retrieve.embedding_backend()
+    report.ok("embedding backend", backend)
+    if backend != "onnx":
+        report.ok("local model", "original sentence-transformers path remains the default")
         return
-
-    report.ok("cloud credentials", "all three variables are present; no connection was made")
+    raw_dir = retrieve.clean_ws(os.environ.get("ONNX_MODEL_DIR")) or "models/all-minilm-l6-v2-onnx"
+    model_dir = retrieve.resolve_project_path(raw_dir, "ONNX_MODEL_DIR")
+    config_path = model_dir / "config.json"
+    try:
+        artifact: Dict[str, Any] = json.loads(config_path.read_text(encoding="utf-8"))
+    except Exception:
+        report.fail("onnx artifact", "config.json is missing or invalid")
+        return
+    if artifact.get("source_model") != retrieve.APPROVED_MODEL_NAME:
+        report.fail("onnx artifact", "wrong source model")
+    elif artifact.get("embedding_dimension") != 384:
+        report.fail("onnx artifact", "wrong embedding dimension")
+    elif artifact.get("pooling") != "attention_mask_mean" or artifact.get("normalization") != "l2":
+        report.fail("onnx artifact", "pooling/normalization contract mismatch")
+    else:
+        report.ok("onnx artifact", "approved MiniLM, mean pooling, L2, 384 dimensions")
 
 
 def check_api_limits(report: Report) -> None:
@@ -233,6 +266,8 @@ def main() -> int:
         check_env_example(report)
         check_frontend(report)
         check_chroma(report)
+        check_snapshot(report)
+        check_embedding_backend(report)
         check_api_limits(report)
     except Exception as exc:
         report.fail("configuration", "unexpected failure ({})".format(type(exc).__name__))

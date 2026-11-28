@@ -1,0 +1,14 @@
+{
+  "embedding_dimension": 384,
+  "max_sequence_length": 256,
+  "normalization": "l2",
+  "note": "Transformer weights only; pooling/normalization are applied by src/onnx_embedder.py.",
+  "opset": 17,
+  "pooling": "attention_mask_mean",
+  "quantized": true,
+  "runtime_file": "model_quantized.onnx",
+  "runtime_sha256": "sha256:977a679cc162fd9986082f9333e701f3409f90054e53cce9301d12a091dff513",
+  "source_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "tokenizer_file": "tokenizer.json",
+  "tokenizer_sha256": "sha256:da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+}

@@ -197,6 +197,7 @@ def string_list(value: Any, label: str) -> List[str]:
 
 
 def load_config() -> Dict[str, Any]:
+    load_local_env_file()
     try:
         raw = yaml.safe_load(read_text(CONFIG_PATH))
     except yaml.YAMLError as exc:
@@ -315,6 +316,15 @@ def load_config() -> Dict[str, Any]:
     if chroma_manifest.get("source_checksum") != embedding_manifest.get("chunks_sha256"):
         raise RetrievalError("Chroma and embedding source checksums disagree.")
 
+    # Optional local path override. The hosted app can point at an ephemeral
+    # directory; tests can use a temporary copy without touching the original
+    # data/chroma folder. It does not change the saved source manifests.
+    persist_override = clean_ws(os.environ.get("CHROMA_PERSIST_DIR"))
+    if persist_override:
+        paths["persist_directory"] = resolve_project_path(
+            persist_override, "CHROMA_PERSIST_DIR"
+        )
+
     return {
         "sources": sources_by_id,
         "embedding": embedding,
@@ -400,20 +410,45 @@ def plan_request(question: str, config: Dict[str, Any]) -> RetrievalPlan:
     )
 
 
-def load_model(config: Dict[str, Any]) -> Any:
-    try:
-        from sentence_transformers import SentenceTransformer
-    except ImportError as exc:
-        raise RetrievalError(
-            "sentence-transformers is not installed. Run: python -m pip install -r requirements.txt"
-        ) from exc
+def embedding_backend() -> str:
+    """Return the opt-in production backend. Local remains the default."""
+    load_local_env_file()
+    raw = clean_ws(os.environ.get("EMBEDDING_BACKEND")).lower() or "sentence-transformers"
+    if raw not in ("sentence-transformers", "onnx"):
+        raise RetrievalError("EMBEDDING_BACKEND must be 'sentence-transformers' or 'onnx'.")
+    return raw
 
-    device = config["retrieval"]["device"]
-    device_arg = None if device == "auto" else device
-    try:
-        model = SentenceTransformer(config["retrieval"]["model_name"], device=device_arg)
-    except Exception as exc:
-        raise RetrievalError("Could not load the approved embedding model: {}".format(type(exc).__name__))
+
+def load_model(config: Dict[str, Any]) -> Any:
+    backend = embedding_backend()
+    if backend == "onnx":
+        try:
+            from onnx_embedder import OnnxMiniLMEmbedder
+        except ImportError as exc:
+            raise RetrievalError(
+                "onnxruntime/tokenizers are missing. Install requirements-render.txt."
+            ) from exc
+        raw_dir = clean_ws(os.environ.get("ONNX_MODEL_DIR")) or "models/all-minilm-l6-v2-onnx"
+        model_dir = resolve_project_path(raw_dir, "ONNX_MODEL_DIR")
+        try:
+            model = OnnxMiniLMEmbedder(model_dir, config["retrieval"]["model_name"])
+        except Exception as exc:
+            raise RetrievalError("The ONNX embedding model could not be loaded.") from exc
+    else:
+        try:
+            from sentence_transformers import SentenceTransformer
+        except ImportError as exc:
+            raise RetrievalError(
+                "sentence-transformers is not installed. Run: python -m pip install -r requirements.txt"
+            ) from exc
+
+        device = config["retrieval"]["device"]
+        device_arg = None if device == "auto" else device
+        try:
+            model = SentenceTransformer(config["retrieval"]["model_name"], device=device_arg)
+        except Exception as exc:
+            raise RetrievalError("Could not load the approved embedding model: {}".format(type(exc).__name__))
+
     actual_dimension = model.get_sentence_embedding_dimension()
     if actual_dimension != EXPECTED_DIMENSION:
         raise RetrievalError("Model reports {} dimensions, expected {}.".format(actual_dimension, EXPECTED_DIMENSION))

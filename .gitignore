@@ -59,8 +59,20 @@ models/
 # Phase 6 generated ChromaDB files. The small index manifest stays tracked so
 # the indexing run remains auditable.
 data/chroma/
+data/test_chroma_restore/
 *.sqlite3
 
 # Original Stitch export archive. The readable design files are kept; the zip
 # is a large generated copy that does not need to be in Git.
 design/stitch-original/*.zip
+
+# Zero-cost Render exception: commit only the small, derived ONNX deploy
+# artifact. The 87 MB unquantized model and all other model files stay ignored.
+!models/
+models/*
+!models/all-minilm-l6-v2-onnx/
+models/all-minilm-l6-v2-onnx/*
+!models/all-minilm-l6-v2-onnx/config.json
+!models/all-minilm-l6-v2-onnx/tokenizer.json
+!models/all-minilm-l6-v2-onnx/model_quantized.onnx
+
