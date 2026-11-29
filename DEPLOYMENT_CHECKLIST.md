@@ -1,11 +1,14 @@
 # Deployment Checklist — HDFC Fund Facts Assistant
 
-**Status: zero-cost preparation only.** Nothing here has been deployed,
-published, pushed or sent to a cloud account. No Chroma Cloud account, paid
-plan, rescrape or live Groq call was created for this phase.
+**Status: deployed and working on a zero-cost setup.** This checklist preserves
+the preparation and validation record for the working deployment. No Chroma
+Cloud account or paid plan was created, and this documentation update did not
+redeploy or make live Groq requests.
 
 The public GitHub repository is
-`https://github.com/kritzoo/hdfc-fund-facts-assistant`.
+`https://github.com/kritzoo/hdfc-fund-facts-assistant`;
+the live frontend is `https://hdfc-fund-facts-assistant.vercel.app/` and the
+backend is `https://hdfc-fund-facts-assistant.onrender.com`.
 
 ---
 
@@ -40,7 +43,7 @@ The public GitHub repository is
 Run from the project root on your Mac:
 
 ```bash
-cd /Users/lakshyanidhi/hdfc-fund-facts-assistant
+cd <project-directory>
 git status --short --untracked-files=all
 git check-ignore -v .env .venv data/chroma data/raw \
   data/embeddings/vectors.npy frontend/node_modules frontend/dist .DS_Store
@@ -147,9 +150,9 @@ Use a **Web Service**, not a static site.
 | `GROQ_MODEL` | Exact Groq model ID | Yes, for answers |
 | `EMBEDDING_BACKEND` | Set to `onnx` for the lightweight backend | Yes on Render Free |
 | `CHROMA_MODE` | Keep `local`; cloud is billable | Yes, set `local` |
-| `CHROMA_PERSIST_DIR` | Writable ephemeral path, e.g. `/tmp/chroma_hdfc` | Yes on Render |
+| `CHROMA_PERSIST_DIR` | Optional override. Leave blank in production: the app uses `data/chroma` relative to the Render project root | No — leave blank |
 | `SNAPSHOT_BOOTSTRAP` | Keep `1` so startup verification/restore runs | Yes |
-| `CORS_ALLOWED_ORIGINS` | Exact Vercel origin, e.g. `https://your-app.vercel.app` | Yes in production |
+| `CORS_ALLOWED_ORIGINS` | Exact Vercel origin: `https://hdfc-fund-facts-assistant.vercel.app` | Yes in production |
 | `MAX_REQUEST_BYTES` | Body limit; default 8192 | No |
 | `RATE_LIMIT_REQUESTS_PER_MINUTE` | Per-IP per-process limit; default 60 | No |
 | `GROQ_TIMEOUT_SECONDS` | Per-request timeout; default 30 | No |
@@ -187,12 +190,12 @@ only for the billable Chroma Cloud path and are not used here.
 - **Root directory:** `frontend`
 - **Build command:** `npm run build`
 - **Output directory:** `dist`
-- **Environment variable:** `VITE_API_BASE_URL=https://your-api.onrender.com`
+- **Environment variable:** `VITE_API_BASE_URL=https://hdfc-fund-facts-assistant.onrender.com`
 
-Use the exact Vercel deployment origin in Render CORS, for example:
+Use the exact Vercel deployment origin in Render CORS:
 
 ```text
-CORS_ALLOWED_ORIGINS=https://your-app.vercel.app
+CORS_ALLOWED_ORIGINS=https://hdfc-fund-facts-assistant.vercel.app
 ```
 
 If you also use a custom domain, include both exact origins separated by a
@@ -206,7 +209,7 @@ Run these from the project root on your Mac. They use the temporary restored DB
 and mocked Groq calls only:
 
 ```bash
-cd /Users/lakshyanidhi/hdfc-fund-facts-assistant
+cd <project-directory>
 source .venv/bin/activate
 
 python src/chroma_snapshot.py verify
@@ -246,9 +249,11 @@ live Groq API call.
   No user questions or generated answers are persisted.
 - **Facts can go stale:** the UI shows the saved source timestamp.
 - **Scope:** only the original five approved Groww URLs. No new URLs were added.
-- **Offline verification only:** no live Groq answer was tested in this phase.
-- `sources.csv` and `docs/sample_qa.md` are absent; `config.yaml` and offline
-  verifiers remain the source inventory and examples.
+- **Offline verification only:** no live Groq answer was captured into the
+  repository; hosted checks used read-only `GET` endpoints only.
+- The source inventory and sample Q&A now exist as `sources.csv` and
+  `docs/sample_qa.md`. Factual sample answers remain `PENDING CAPTURE` until a
+  real UI/API response is saved.
 
 ---
 

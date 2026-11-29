@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Document status | Phases 1–8 implemented; Phase 10B zero-cost deployment preparation added |
+| Document status | Phases 1–8 implemented; Phase 10B zero-cost deployment was completed and deployed |
 | Version | 0.3 |
 | Date | 2026-11-28 |
 | Source of truth | `ProblemStatement.txt` |
-| Scope | Implemented local architecture plus the prepared public GitHub/Vercel Hobby/Render Free target using a committed snapshot and ONNX Runtime. Nothing has been deployed. |
+| Scope | Implemented local architecture plus the deployed public GitHub/Vercel Hobby/Render Free setup using a committed snapshot and ONNX Runtime. The live frontend, backend and readiness endpoints were checked on 2026-11-29. |
 
 This document describes the implemented system and the prepared hosting target.
 `PRD.md` defines **what** was built; this file defines **how** the pieces fit
